@@ -151,8 +151,10 @@
     .shortcut strong { color:var(--ink); font-size:12px; }
     .shortcut small { margin-top:3px; color:var(--muted); font-size:10px; }
     .shortcut-arrow { margin-left:auto; color:#8d9ab0; }
+    .mobile-home { display:none; width:38px; height:38px; flex:none; place-items:center; border:1px solid var(--line); border-radius:9px; background:#fff; color:#52637d; }
+    .mobile-home svg { width:18px; height:18px; }
     @media(max-width:1050px) { .shell { grid-template-columns:74px minmax(0,1fr); } aside { padding-inline:10px; } .brand span,.nav-item span,.profile div:not(.avatar),.side-label { display:none; } .brand { justify-content:center; padding-inline:0; } .nav-item { justify-content:center; } .profile { justify-content:center; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:700px) { .shell { display:block; } aside { display:none; } .topbar { height:62px; padding:0 16px; } .search { width:calc(100% - 120px); } .market-status { font-size:0; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower { grid-template-columns:1fr; } }
+    @media(max-width:700px) { .shell { display:block; } aside { display:none; } .topbar { height:62px; padding:0 16px; gap:12px; } .mobile-home { display:grid; } .search { width:auto; flex:1; } .market-status { display:none; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -189,6 +191,9 @@
     </aside>
     <main>
       <div class="topbar">
+        <button class="mobile-home" data-open-view="home" aria-label="Go to Home" title="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
+        </button>
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <input id="search" placeholder="Search stocks, companies, or symbols">
