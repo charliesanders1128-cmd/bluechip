@@ -153,8 +153,56 @@
     .shortcut-arrow { margin-left:auto; color:#8d9ab0; }
     .mobile-home { display:none; width:38px; height:38px; flex:none; place-items:center; border:1px solid var(--line); border-radius:9px; background:#fff; color:#52637d; }
     .mobile-home svg { width:18px; height:18px; }
+    .nav-count { display:inline-grid; min-width:17px; height:17px; margin-left:5px; place-items:center; border-radius:9px; background:#edf1f6; color:#657188; font-size:9px; font-weight:700; }
+    .demo-note { margin:0 0 12px; color:#8b6a2f; font-size:11px; }
+    .portfolio-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+    .summary-card,.content-card { border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .summary-card { padding:17px; }
+    .summary-card label,.summary-card span { display:block; color:var(--muted); font-size:11px; }
+    .summary-card strong { display:block; margin:8px 0 5px; font-family:"Manrope",sans-serif; font-size:22px; letter-spacing:-.5px; }
+    .summary-card .positive { color:var(--green); }
+    .summary-card .negative { color:var(--red); }
+    .content-card { padding:18px; margin:14px 0; }
+    .section-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
+    .section-title h2 { margin:0; font-family:"Manrope",sans-serif; font-size:16px; }
+    .section-title p { margin:4px 0 0; color:var(--muted); font-size:11px; }
+    .empty-state { padding:22px 12px; border:1px dashed #dce3ed; border-radius:9px; color:var(--muted); text-align:center; font-size:12px; line-height:1.6; }
+    .holding-row,.alert-row { display:flex; align-items:center; gap:12px; padding:13px 3px; border-top:1px solid #f0f2f6; }
+    .holding-main { min-width:0; flex:1; }
+    .holding-main strong,.holding-main span { display:block; }
+    .holding-main strong { font-size:12px; }
+    .holding-main span { margin-top:3px; color:var(--muted); font-size:10px; }
+    .holding-metric { min-width:90px; text-align:right; }
+    .holding-metric strong,.holding-metric span { display:block; }
+    .holding-metric strong { font-size:12px; }
+    .holding-metric span { margin-top:3px; color:var(--muted); font-size:10px; }
+    .row-action { border:0; background:transparent; color:#8b96a8; font-size:11px; }
+    .alert-form { display:grid; grid-template-columns:1.1fr 1.1fr 1fr auto; align-items:end; gap:10px; }
+    .alert-form label,.detail-form label { display:grid; gap:6px; color:#748197; font-size:10px; font-weight:700; }
+    .alert-form input,.alert-form select,.detail-form input,.detail-form select { width:100%; min-width:0; height:38px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:inherit; }
+    .primary-button { height:38px; padding:0 14px; border:0; border-radius:8px; background:var(--navy); color:#fff; font-size:11px; font-weight:700; }
+    .alert-row { justify-content:space-between; }
+    .alert-row strong,.alert-row span { display:block; }
+    .alert-row strong { font-size:12px; }
+    .alert-row span { margin-top:4px; color:var(--muted); font-size:10px; }
+    .alert-status { color:#8b6a2f !important; }
+    .alert-status.triggered { color:var(--green) !important; }
+    .allocation-row { padding:10px 2px; border-top:1px solid #f0f2f6; }
+    .allocation-row-heading { display:flex; justify-content:space-between; margin-bottom:7px; font-size:11px; }
+    .allocation-row-heading span { color:var(--muted); }
+    .allocation-track { height:6px; overflow:hidden; border-radius:4px; background:#edf1f6; }
+    .allocation-track span { display:block; height:100%; min-width:2px; border-radius:4px; background:#5477b7; }
+    .detail-extras { display:grid; gap:10px; margin-top:16px; }
+    .detail-extra { padding:12px; border:1px solid var(--line); border-radius:9px; }
+    .detail-extra h3 { margin:0 0 5px; font-size:12px; }
+    .detail-extra p { margin:0; color:var(--muted); font-size:11px; line-height:1.55; }
+    .detail-form { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px; }
+    .detail-form .primary-button { grid-column:1/-1; }
+    .toast { position:fixed; z-index:40; left:50%; bottom:22px; max-width:min(460px,calc(100vw - 32px)); padding:12px 16px; transform:translate(-50%,20px); opacity:0; pointer-events:none; border-radius:9px; background:#17243a; color:#fff; font-size:12px; box-shadow:0 8px 24px rgba(23,36,58,.2); transition:.2s; }
+    .toast.visible { transform:translate(-50%,0); opacity:1; }
+    .mobile-nav { display:none; }
     @media(max-width:1050px) { .shell { grid-template-columns:74px minmax(0,1fr); } aside { padding-inline:10px; } .brand span,.nav-item span,.profile div:not(.avatar),.side-label { display:none; } .brand { justify-content:center; padding-inline:0; } .nav-item { justify-content:center; } .profile { justify-content:center; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:700px) { .shell { display:block; } aside { display:none; } .topbar { height:62px; padding:0 16px; gap:12px; } .mobile-home { display:grid; } .search { width:auto; flex:1; } .market-status { display:none; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower { grid-template-columns:1fr; } }
+    @media(max-width:700px) { .shell { display:block; padding-bottom:68px; } .shell > aside { display:none; } .topbar { height:62px; padding:0 16px; gap:12px; } .mobile-home { display:grid; } .search { width:auto; flex:1; } .market-status { display:none; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower { grid-template-columns:1fr; } .portfolio-summary { grid-template-columns:1fr; gap:8px; } .summary-card { padding:13px 15px; } .summary-card strong { font-size:19px; } .alert-form { grid-template-columns:1fr 1fr; } .alert-form .primary-button { grid-column:1/-1; } .holding-metric { min-width:70px; } .mobile-nav { position:fixed; z-index:10; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,1fr); min-height:62px; padding:5px 6px max(5px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:rgba(255,255,255,.97); backdrop-filter:blur(12px); } .mobile-nav-item { display:grid; justify-items:center; align-content:center; gap:3px; border:0; border-radius:7px; background:transparent; color:#8490a2; font-size:9px; font-weight:600; } .mobile-nav-item span { font-size:17px; line-height:1; } .mobile-nav-item.active { color:#315da9; background:#eef3fc; } }
   </style>
 </head>
 <body>
@@ -166,13 +214,21 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
         <span>Home</span>
       </button>
+      <button class="nav-item" data-nav="portfolio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-5 5h2"/></svg>
+        <span>Portfolio</span>
+      </button>
       <button class="nav-item" data-nav="markets">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
         <span>Markets</span>
       </button>
       <button class="nav-item" data-nav="watchlist">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>
-        <span>Watchlist</span>
+        <span>Watchlist <small class="nav-count" id="watchlistNavCount">0</small></span>
+      </button>
+      <button class="nav-item" data-nav="alerts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+        <span>Price alerts <small class="nav-count" id="alertsNavCount">0</small></span>
       </button>
       <button class="nav-item" data-nav="activity">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -198,7 +254,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <input id="search" placeholder="Search stocks, companies, or symbols">
         </div>
-        <div class="market-status"><span class="dot"></span> Market open <span>•</span> Closes 4:00 PM</div>
+        <div class="market-status"><span class="dot" style="background:#d39b39;box-shadow:0 0 0 3px #fbf0d8"></span> Demo data · not live quotes</div>
       </div>
       <div class="content">
         <section class="home-view" id="homeView">
@@ -224,11 +280,38 @@
             </section>
             <section class="home-card home-shortcuts">
               <div class="home-card-heading"><div><h2>Pick up where you left off</h2><p>Jump straight into what matters</p></div></div>
+              <button class="shortcut" data-open-view="portfolio"><span class="shortcut-icon">$</span><span><strong>Your portfolio</strong><small>Track holdings and cost basis on this device</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="watchlist"><span class="shortcut-icon">↗</span><span><strong>Your watchlist</strong><small>Browse your tracked companies</small></span><span class="shortcut-arrow">→</span></button>
+              <button class="shortcut" data-open-view="alerts"><span class="shortcut-icon">⌁</span><span><strong>Price alerts</strong><small>Set thresholds for sample quotes</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="ideas"><span class="shortcut-icon">✦</span><span><strong>Investment ideas</strong><small>Explore research starting points</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="activity"><span class="shortcut-icon">◷</span><span><strong>Recent activity</strong><small>See stocks you recently viewed</small></span><span class="shortcut-arrow">→</span></button>
             </section>
           </div>
+        </section>
+        <section id="portfolioView" hidden>
+          <div class="heading"><div><h1>Portfolio</h1><p class="subhead">Track shares, cost basis, and unrealized performance on this device.</p></div><button class="control" data-open-view="markets">Add a holding</button></div>
+          <p class="demo-note">Portfolio values use illustrative sample quotes. They are not current market prices or investment results.</p>
+          <div class="portfolio-summary">
+            <div class="summary-card"><label>Portfolio value</label><strong id="portfolioValue">$0.00</strong><span>Based on sample quotes</span></div>
+            <div class="summary-card"><label>Invested</label><strong id="portfolioInvested">$0.00</strong><span>Total recorded cost basis</span></div>
+            <div class="summary-card"><label>Unrealized gain / loss</label><strong id="portfolioGain">$0.00</strong><span id="portfolioGainPercent">0.00%</span></div>
+          </div>
+          <div class="content-card"><div class="section-title"><div><h2>Your holdings</h2><p>Stored locally in this browser only.</p></div></div><div id="holdingsList"></div></div>
+          <div class="content-card"><div class="section-title"><div><h2>Allocation</h2><p>Share of total portfolio value, based on sample quotes.</p></div></div><div id="allocationList"></div></div>
+        </section>
+        <section id="alertsView" hidden>
+          <div class="heading"><div><h1>Price alerts</h1><p class="subhead">Create thresholds and review alerts on this device.</p></div></div>
+          <p class="demo-note">Alerts are checked only when you use “Simulate quote move” in a stock detail panel. This demo does not send push notifications or monitor live prices.</p>
+          <div class="content-card">
+            <div class="section-title"><div><h2>Create an alert</h2><p>Choose a company and sample price threshold.</p></div></div>
+            <form class="alert-form" id="alertForm">
+              <label>Company<select id="alertTicker"></select></label>
+              <label>Trigger<select id="alertDirection"><option value="above">Price rises above</option><option value="below">Price falls below</option></select></label>
+              <label>Target price<input id="alertTarget" type="number" min="0.01" step="0.01" required></label>
+              <button class="primary-button" type="submit">Create alert</button>
+            </form>
+          </div>
+          <div class="content-card"><div class="section-title"><div><h2>Your alerts</h2><p>Triggered alerts remain in your history.</p></div></div><div id="alertsList"></div></div>
         </section>
         <section id="marketsView" hidden>
         <div class="heading">
@@ -244,6 +327,7 @@
           <button class="tab active" data-tab="watchlist">Watchlist <span id="count">10</span></button>
           <button class="tab" data-tab="ideas">Investment ideas</button>
         </div>
+        <p class="demo-note">Sample figures only · prices and index values are not live.</p>
         <div class="market-strip">
           <div class="index-card"><div><label>S&amp;P 500</label><strong>5,914.12</strong></div><span class="mini-change">+0.42%</span></div>
           <div class="index-card"><div><label>NASDAQ</label><strong>19,257.36</strong></div><span class="mini-change">+0.68%</span></div>
@@ -261,8 +345,16 @@
         </section>
       </div>
     </main>
+    <nav class="mobile-nav" aria-label="Primary navigation">
+      <button class="mobile-nav-item active" data-nav="home"><span>⌂</span>Home</button>
+      <button class="mobile-nav-item" data-nav="portfolio"><span>$</span>Portfolio</button>
+      <button class="mobile-nav-item" data-nav="watchlist"><span>☆</span>Watchlist</button>
+      <button class="mobile-nav-item" data-nav="alerts"><span>♧</span>Alerts</button>
+      <button class="mobile-nav-item" data-nav="ideas"><span>✦</span>Ideas</button>
+    </nav>
   </div>
   <div class="panel-backdrop" id="backdrop"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <aside class="detail-panel" id="panel" aria-label="Stock details">
     <button class="panel-close" id="close">×</button>
     <div id="detail"></div>
@@ -286,56 +378,219 @@
       {ticker:"JNJ",title:"Johnson & Johnson",risk:"Low–Medium — litigation exposure",reason:"Defensive health-care exposure with a long dividend history."},
       {ticker:"MSFT",title:"Microsoft",risk:"Medium — valuation sensitivity",reason:"Cloud, software, and AI growth supported by durable cash flow."}
     ];
+    const companyResearch={
+      AAPL:{sector:"Technology · Consumer electronics",about:"Designs consumer devices and provides software and digital services.",focus:"Review product-cycle demand, services growth, margins, and competition."},
+      MSFT:{sector:"Technology · Software and cloud",about:"Provides productivity software, cloud infrastructure, and enterprise services.",focus:"Review cloud growth, AI investment returns, recurring revenue, and competition."},
+      NVDA:{sector:"Technology · Semiconductors",about:"Designs accelerated-computing chips and related software platforms.",focus:"Review data-center demand, customer concentration, supply capacity, and valuation."},
+      GOOGL:{sector:"Communication services · Internet",about:"Operates internet services and digital advertising platforms, alongside cloud products.",focus:"Review advertising trends, AI-related competition, cloud profitability, and regulation."},
+      AMZN:{sector:"Consumer discretionary · E-commerce and cloud",about:"Operates online retail marketplaces, logistics services, and cloud infrastructure.",focus:"Review retail margins, cloud growth, capital spending, and competition."},
+      META:{sector:"Communication services · Social platforms",about:"Operates social networking and messaging platforms supported primarily by advertising.",focus:"Review advertising demand, user engagement, AI investment, and regulatory exposure."},
+      TSLA:{sector:"Consumer discretionary · Automotive",about:"Builds electric vehicles and energy products, with software and services businesses.",focus:"Review vehicle deliveries, pricing, margins, execution, and competition."},
+      "BRK.B":{sector:"Financials · Diversified holding company",about:"A diversified holding company with operating businesses and public-market investments.",focus:"Review insurance results, investment concentration, cash levels, and book value."},
+      JPM:{sector:"Financials · Banking",about:"A diversified financial institution serving consumers, businesses, and institutions.",focus:"Review net interest income, credit quality, capital, and regulatory developments."},
+      WMT:{sector:"Consumer staples · Retail",about:"A large retailer operating stores and e-commerce platforms across multiple markets.",focus:"Review comparable sales, operating margins, e-commerce growth, and inventory."}
+    };
     const cards=document.getElementById("cards");
-    const activity=[];
+    const storageKey=name=>`bluechip-${name}`;
+    function readStored(name,fallback) {
+      try {
+        const value=localStorage.getItem(storageKey(name));
+        return value===null?fallback:JSON.parse(value);
+      } catch(error) {
+        console.error(`Could not read ${name} from local storage.`,error);
+        return fallback;
+      }
+    }
+    function writeStored(name,value) {
+      try {
+        localStorage.setItem(storageKey(name),JSON.stringify(value));
+        return true;
+      } catch(error) {
+        console.error(`Could not save ${name} to local storage.`,error);
+        showToast("Could not save changes in this browser.");
+        return false;
+      }
+    }
+    function showToast(message) {
+      const toast=document.getElementById("toast");
+      toast.textContent=message;
+      toast.classList.add("visible");
+      clearTimeout(showToast.timeout);
+      showToast.timeout=setTimeout(()=>toast.classList.remove("visible"),3200);
+    }
+    const savedSymbols=new Set((Array.isArray(readStored("watchlist",[]))?readStored("watchlist",[]):[]).filter(ticker=>stocks.some(stock=>stock.ticker===ticker)));
+    const savedHoldings=readStored("holdings",[]);
+    const holdings=Array.isArray(savedHoldings)?savedHoldings.filter(item=>item&&typeof item==="object"&&stocks.some(stock=>stock.ticker===item.ticker)&&Number.isFinite(+item.shares)&&+item.shares>0&&Number.isFinite(+item.costBasis)&&+item.costBasis>0).map(item=>({ticker:item.ticker,shares:+item.shares,costBasis:+item.costBasis})):[];
+    const savedAlerts=readStored("alerts",[]);
+    const alerts=Array.isArray(savedAlerts)?savedAlerts.filter(item=>item&&typeof item==="object"&&stocks.some(stock=>stock.ticker===item.ticker)&&["above","below"].includes(item.direction)&&Number.isFinite(+item.target)&&+item.target>0).map(item=>({...item,target:+item.target,triggeredAt:item.triggeredAt||null})):[];
+    const storedQuotes=readStored("quotes",{});
+    const savedQuotes=storedQuotes&&typeof storedQuotes==="object"?storedQuotes:{};
+    stocks.forEach(stock=>{
+      const quote=savedQuotes[stock.ticker];
+      if(quote&&Number.isFinite(+quote.price)&&Number.isFinite(+quote.change)){stock.price=+quote.price;stock.change=+quote.change;}
+    });
+    const savedActivity=readStored("activity",[]);
+    const activity=Array.isArray(savedActivity)?savedActivity.filter(item=>item&&typeof item.name==="string"&&typeof item.action==="string").slice(0,30).map(item=>({...item,time:new Date(item.time)})):[];
+    let currentView="home";
+    let currentSort="market";
     function recordActivity(action,s) {
       activity.unshift({action,ticker:s.ticker,name:s.name,time:new Date()});
       activity.splice(30);
+      writeStored("activity",activity);
       renderActivity();
     }
     function renderActivity() {
       const list=document.getElementById("activityList");
+      const descriptions={
+        "Viewed":"Opened company details",
+        "Quote refreshed":"Simulated a sample quote move",
+        "Saved":"Added to your saved stocks",
+        "Unsaved":"Removed from your saved stocks",
+        "Holding updated":"Updated a portfolio holding",
+        "Holding removed":"Removed a portfolio holding",
+        "Price alert created":"Created a sample price alert",
+        "Price alert triggered":"A sample price crossed your alert threshold"
+      };
       list.innerHTML=activity.length?activity.map(item=>`
-        <article class="activity-item"><div><strong>${item.action}: ${item.name} (${item.ticker})</strong><p>${item.action==="Viewed"?"Opened company details":item.action==="Quote refreshed"?"Updated the displayed sample quote":item.action==="Saved"?"Added to your saved stocks":"Removed from your saved stocks"}</p></div><time class="activity-time">${item.time.toLocaleString()}</time></article>`).join("")
+        <article class="activity-item"><div><strong>${item.action}: ${item.name} (${item.ticker})</strong><p>${descriptions[item.action]||"Updated your local tracker"}</p></div><time class="activity-time">${item.time.toLocaleString()}</time></article>`).join("")
         :'<div class="activity-empty">No activity yet. View or save a stock to see it here.</div>';
     }
+    const formatMoney=value=>`$${value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+    function renderPortfolio() {
+      const invested=holdings.reduce((sum,item)=>sum+item.shares*item.costBasis,0);
+      const value=holdings.reduce((sum,item)=>sum+item.shares*stocks.find(stock=>stock.ticker===item.ticker).price,0);
+      const gain=value-invested, percent=invested?gain/invested*100:0;
+      document.getElementById("portfolioValue").textContent=formatMoney(value);
+      document.getElementById("portfolioInvested").textContent=formatMoney(invested);
+      const gainElement=document.getElementById("portfolioGain");
+      gainElement.textContent=`${gain>=0?"+":"−"}${formatMoney(Math.abs(gain))}`;
+      gainElement.className=gain>=0?"positive":"negative";
+      const percentElement=document.getElementById("portfolioGainPercent");
+      percentElement.textContent=`${percent>=0?"+":""}${percent.toFixed(2)}%`;
+      percentElement.className=gain>=0?"positive":"negative";
+      const list=document.getElementById("holdingsList");
+      if(!holdings.length) {
+        list.innerHTML='<div class="empty-state">No holdings yet. Open a company from Markets and add your shares and cost basis to start tracking your portfolio.</div>';
+        document.getElementById("allocationList").innerHTML='<div class="empty-state">Add holdings to see portfolio allocation.</div>';
+        return;
+      }
+      list.innerHTML=holdings.map(item=>{
+        const stock=stocks.find(candidate=>candidate.ticker===item.ticker);
+        const marketValue=stock.price*item.shares, cost=item.costBasis*item.shares, profit=marketValue-cost;
+        return `<div class="holding-row"><span class="mover-logo" style="--brand:${stock.brand};--brand-text:${stock.text}">${stock.ticker==="BRK.B"?"BRK":stock.ticker==="GOOGL"?"G":stock.ticker==="META"?"∞":stock.ticker==="JPM"?"J":stock.ticker[0]}</span><div class="holding-main"><strong>${stock.name} <span class="ticker">${stock.ticker}</span></strong><span>${item.shares.toLocaleString()} shares · avg. cost ${formatMoney(item.costBasis)} · sample price ${formatMoney(stock.price)}</span></div><div class="holding-metric"><strong>${formatMoney(marketValue)}</strong><span class="${profit>=0?"positive":"negative"}">${profit>=0?"+":"−"}${formatMoney(Math.abs(profit))}</span></div><button class="row-action" data-remove-holding="${stock.ticker}" aria-label="Remove ${stock.name} holding">Remove</button></div>`;
+      }).join("");
+      document.getElementById("allocationList").innerHTML=holdings.map(item=>{
+        const stock=stocks.find(candidate=>candidate.ticker===item.ticker);
+        const share=marketValueFor(item)/value*100;
+        return `<div class="allocation-row"><div class="allocation-row-heading"><strong>${stock.name} (${stock.ticker})</strong><span>${share.toFixed(1)}% · ${formatMoney(marketValueFor(item))}</span></div><div class="allocation-track"><span style="width:${Math.min(100,share)}%;background:${stock.brand}"></span></div></div>`;
+      }).join("");
+    }
+    function marketValueFor(item) {
+      const stock=stocks.find(candidate=>candidate.ticker===item.ticker);
+      return stock?stock.price*item.shares:0;
+    }
+    function renderAlerts() {
+      const list=document.getElementById("alertsList");
+      list.innerHTML=alerts.length?alerts.map(alert=>{
+        const stock=stocks.find(candidate=>candidate.ticker===alert.ticker);
+        const triggered=Boolean(alert.triggeredAt);
+        return `<div class="alert-row"><div><strong>${stock.name} (${stock.ticker}) ${alert.direction==="above"?"above":"below"} ${formatMoney(alert.target)}</strong><span class="alert-status ${triggered?"triggered":""}">${triggered?`Triggered ${new Date(alert.triggeredAt).toLocaleString()}`:"Waiting for a simulated quote move"}</span></div><button class="row-action" data-remove-alert="${alert.id}" aria-label="Delete ${stock.ticker} price alert">Delete</button></div>`;
+      }).join(""):'<div class="empty-state">No price alerts yet. Add a threshold above to track a sample price.</div>';
+    }
+    function renderAlertCompanyOptions() {
+      const select=document.getElementById("alertTicker");
+      const previous=select.value;
+      select.innerHTML=stocks.map(stock=>`<option value="${stock.ticker}">${stock.name} (${stock.ticker})</option>`).join("");
+      select.value=stocks.some(stock=>stock.ticker===previous)?previous:stocks[0].ticker;
+      document.getElementById("alertTarget").value=stocks.find(stock=>stock.ticker===select.value).price.toFixed(2);
+    }
+    function renderNavBadges() {
+      document.getElementById("watchlistNavCount").textContent=savedSymbols.size;
+      document.getElementById("alertsNavCount").textContent=alerts.filter(alert=>!alert.triggeredAt).length;
+    }
+    function checkPriceAlerts(stock,previousPrice) {
+      const triggered=alerts.filter(alert=>!alert.triggeredAt&&alert.ticker===stock.ticker&&(
+        alert.direction==="above"?previousPrice<alert.target&&stock.price>=alert.target:previousPrice>alert.target&&stock.price<=alert.target
+      ));
+      if(!triggered.length)return;
+      triggered.forEach(alert=>{
+        alert.triggeredAt=new Date().toISOString();
+        recordActivity("Price alert triggered",stock);
+        showToast(`${stock.ticker} crossed ${formatMoney(alert.target)}.`);
+      });
+      writeStored("alerts",alerts);
+      renderAlerts();
+    }
+    function addPriceAlert(ticker,direction,target) {
+      const stock=stocks.find(candidate=>candidate.ticker===ticker);
+      if(!stock||!["above","below"].includes(direction)||!Number.isFinite(target)||target<=0) {
+        showToast("Choose a company and enter a target price greater than zero.");
+        return false;
+      }
+      const alert={id:`${ticker}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,ticker,direction,target,triggeredAt:null};
+      alerts.unshift(alert);
+      const persisted=writeStored("alerts",alerts);
+      renderAlerts();
+      renderNavBadges();
+      recordActivity("Price alert created",stock);
+      if(persisted)showToast(`Alert set for ${ticker} ${direction} ${formatMoney(target)}.`);
+      return true;
+    }
     function showView(view) {
-      const homeMode=view==="home", activityMode=view==="activity", ideasMode=view==="ideas";
+      currentView=view;
+      const homeMode=view==="home", activityMode=view==="activity", ideasMode=view==="ideas", portfolioMode=view==="portfolio", alertsMode=view==="alerts";
       document.getElementById("homeView").hidden=!homeMode;
-      document.getElementById("marketsView").hidden=homeMode||activityMode;
+      document.getElementById("marketsView").hidden=homeMode||activityMode||portfolioMode||alertsMode;
+      document.getElementById("portfolioView").hidden=!portfolioMode;
+      document.getElementById("alertsView").hidden=!alertsMode;
       document.getElementById("activityView").hidden=!activityMode;
-      cards.style.display=activityMode||ideasMode?"none":"grid";
-      cards.classList.toggle("active",!activityMode&&!ideasMode);
+      cards.style.display=activityMode||ideasMode||portfolioMode||alertsMode?"none":"grid";
+      cards.classList.toggle("active",!activityMode&&!ideasMode&&!portfolioMode&&!alertsMode);
       document.getElementById("ideas").classList.toggle("active",ideasMode);
       document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab===(view==="markets"||view==="companies"?"watchlist":view)));
-      document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.nav===view));
+      document.querySelectorAll("[data-nav]").forEach(item=>item.classList.toggle("active",item.dataset.nav===view||(item.classList.contains("mobile-nav-item")&&item.dataset.nav==="watchlist"&&(view==="markets"||view==="companies"))));
+      if(!homeMode&&!activityMode&&!ideasMode&&!portfolioMode&&!alertsMode)render(currentList());
+      if(portfolioMode)renderPortfolio();
+      if(alertsMode){renderAlerts();renderAlertCompanyOptions();}
+      renderNavBadges();
     }
     function sparkline(values,color="#17a66a") {
       const w=260,h=30,min=Math.min(...values),max=Math.max(...values);
       const pts=values.map((v,i)=>`${i*(w/(values.length-1))},${h-((v-min)/(max-min||1))*h}`).join(" ");
       return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/></svg>`;
     }
-    function render(list=stocks) {
-      cards.innerHTML=list.map((s,i)=>`
+    function render(list=currentList()) {
+      document.getElementById("count").textContent=savedSymbols.size;
+      if(!list.length) {
+        const message=currentView==="watchlist"&&!savedSymbols.size?"Your watchlist is empty. Save a company with the star button to keep it here.":"No companies match your search.";
+        cards.innerHTML=`<div class="empty-state" style="grid-column:1/-1">${message}</div>`;
+        return;
+      }
+      cards.innerHTML=list.map(s=>{
+        const saved=savedSymbols.has(s.ticker);
+        return `
         <article class="stock-card" data-index="${stocks.indexOf(s)}" data-name="${s.name} ${s.ticker}">
           <div class="card-head">
             <div class="company"><div class="logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker==="JPM"?"J":s.ticker.substring(0,1)}</div>
               <div><h3>${s.name}</h3><span class="ticker">${s.ticker}</span></div></div>
-            <button class="star" aria-label="Save ${s.name}">
+            <button class="star ${saved?"saved":""}" aria-label="${saved?"Remove":"Add"} ${s.name} ${saved?"from":"to"} watchlist" aria-pressed="${saved}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
             </button>
           </div>
           <div class="price-row"><div class="price">$${s.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div><span class="change ${s.change>=0?"up":"down"}">${s.change>=0?"↗":"↘"} ${Math.abs(s.change).toFixed(2)}%</span></div>
           <div class="spark">${sparkline(s.spark,s.change>=0?"#17a66a":"#dc5c63")}</div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     }
     function openStock(s,trackView=true) {
+      const research=companyResearch[s.ticker];
       document.querySelectorAll(".stock-card").forEach(c=>c.classList.toggle("selected",+c.dataset.index===stocks.indexOf(s)));
       document.getElementById("detail").innerHTML=`
-        <div class="detail-company"><div class="logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker.substring(0,1)}</div><div><h2>${s.name}</h2><span>${s.ticker} · NASDAQ</span></div></div>
+        <div class="detail-company"><div class="logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker.substring(0,1)}</div><div><h2>${s.name}</h2><span>${s.ticker} · ${research.sector}</span></div></div>
+        <div class="demo-note">Illustrative sample quote · not live market data</div>
         <div class="detail-price">$${s.price.toFixed(2)}</div>
         <div class="detail-change" style="color:${s.change>=0?"#168a5d":"#b85259"}">${s.change>=0?"▲":"▼"} ${s.change>=0?"+":""}${s.change.toFixed(2)}% today</div>
-        <div class="chart">${sparkline(s.spark,s.change>=0?"#17a66a":"#dc5c63").replace("<svg ","<svg ")}</div>
+        <div class="chart">${sparkline(s.spark,s.change>=0?"#17a66a":"#dc5c63")}</div>
         <div class="stats">
           <div class="stat"><label>Open</label><strong>$${s.open.toFixed(2)}</strong></div>
           <div class="stat"><label>Previous close</label><strong>$${s.prev.toFixed(2)}</strong></div>
@@ -344,13 +599,44 @@
           <div class="stat"><label>Market cap</label><strong>${s.cap}</strong></div>
           <div class="stat"><label>Volume</label><strong>${s.vol}</strong></div>
         </div>
-        <div class="panel-actions"><button class="refresh" id="refresh">Refresh quote</button><a class="chart-link" href="https://finance.yahoo.com/quote/${s.ticker}" target="_blank">Live chart ↗</a></div>`;
+        <div class="detail-extras">
+          <section class="detail-extra"><h3>Company overview</h3><p>${research.about}</p></section>
+          <section class="detail-extra"><h3>Research checklist</h3><p>${research.focus} This is a starting point for your own research, not a recommendation.</p><a class="chart-link" href="https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(s.name)}" target="_blank" rel="noopener noreferrer">Find SEC filings ↗</a></section>
+          <details class="detail-extra"><summary>Add or update portfolio holding</summary><form class="detail-form" id="positionForm"><label>Shares<input name="shares" type="number" min="0.000001" step="any" placeholder="e.g. 10" required></label><label>Average cost per share<input name="costBasis" type="number" min="0.01" step="0.01" value="${s.price.toFixed(2)}" required></label><button class="primary-button" type="submit">Save holding</button></form></details>
+          <details class="detail-extra"><summary>Create a price alert</summary><form class="detail-form" id="panelAlertForm"><label>Trigger<select name="direction"><option value="above">Price rises above</option><option value="below">Price falls below</option></select></label><label>Target price<input name="target" type="number" min="0.01" step="0.01" value="${s.price.toFixed(2)}" required></label><button class="primary-button" type="submit">Set alert</button></form></details>
+        </div>
+        <div class="panel-actions"><button class="refresh" id="refresh">Simulate quote move</button><a class="chart-link" href="https://finance.yahoo.com/quote/${s.ticker}" target="_blank" rel="noopener noreferrer">Open chart ↗</a></div>`;
       document.body.classList.add("panel-open");
       if(trackView)recordActivity("Viewed",s);
+      document.getElementById("positionForm").addEventListener("submit",event=>{
+        event.preventDefault();
+        const formData=new FormData(event.currentTarget);
+        const shares=Number(formData.get("shares")),costBasis=Number(formData.get("costBasis"));
+        if(!Number.isFinite(shares)||shares<=0||!Number.isFinite(costBasis)||costBasis<=0){showToast("Enter positive share and cost-basis amounts.");return;}
+        const existing=holdings.find(item=>item.ticker===s.ticker);
+        if(existing) {
+          existing.costBasis=(existing.shares*existing.costBasis+shares*costBasis)/(existing.shares+shares);
+          existing.shares+=shares;
+        } else holdings.push({ticker:s.ticker,shares,costBasis});
+        const persisted=writeStored("holdings",holdings);
+        renderPortfolio();
+        recordActivity("Holding updated",s);
+        if(persisted)showToast(`${s.ticker} holding saved on this device.`);
+      });
+      document.getElementById("panelAlertForm").addEventListener("submit",event=>{
+        event.preventDefault();
+        const formData=new FormData(event.currentTarget);
+        if(addPriceAlert(s.ticker,formData.get("direction"),Number(formData.get("target"))))event.currentTarget.reset();
+      });
       document.getElementById("refresh").onclick=()=>{
-        s.price += (Math.random()-.48)*.65;
+        const previousPrice=s.price;
+        s.price=Math.max(.01,s.price+(Math.random()-.48)*.65);
         s.change += (Math.random()-.5)*.08;
+        writeStored("quotes",Object.fromEntries(stocks.map(stock=>[stock.ticker,{price:stock.price,change:stock.change}])));
+        checkPriceAlerts(s,previousPrice);
         recordActivity("Quote refreshed",s);
+        renderPortfolio();
+        renderHomeMovers();
         openStock(s,false); render(currentList());
       };
     }
@@ -360,41 +646,53 @@
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel()});
     function currentList(){
       const q=document.getElementById("search").value.toLowerCase();
-      return stocks.filter(s=>(`${s.name} ${s.ticker}`).toLowerCase().includes(q));
+      let matches=stocks.filter(s=>(`${s.name} ${s.ticker}`).toLowerCase().includes(q));
+      if(currentView==="watchlist")matches=matches.filter(s=>savedSymbols.has(s.ticker));
+      if(currentSort==="gain")matches.sort((a,b)=>b.change-a.change);
+      if(currentSort==="loss")matches.sort((a,b)=>a.change-b.change);
+      if(currentSort==="name")matches.sort((a,b)=>a.name.localeCompare(b.name));
+      if(currentSort==="market")matches.sort((a,b)=>b.market-a.market);
+      return matches;
+    }
+    function renderHomeMovers() {
+      document.getElementById("homeMovers").innerHTML=[...stocks]
+        .sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))
+        .slice(0,4)
+        .map(s=>`<button class="mover-row" data-index="${stocks.indexOf(s)}"><span class="mover-logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker==="JPM"?"J":s.ticker[0]}</span><span class="mover-name"><strong>${s.name}</strong><small>${s.ticker}</small></span><span class="mover-change ${s.change>=0?"up":"down"}">${s.change>=0?"+":""}${s.change.toFixed(2)}%</span></button>`).join("");
     }
     render();
+    renderPortfolio();
+    renderAlerts();
+    renderAlertCompanyOptions();
+    renderNavBadges();
     cards.addEventListener("click",e=>{
       const card=e.target.closest(".stock-card");
       if(!card)return;
       if(e.target.closest(".star")){
-        const star=e.target.closest(".star");
-        star.classList.toggle("saved");
-        recordActivity(star.classList.contains("saved")?"Saved":"Unsaved",stocks[+card.dataset.index]);
+        const stock=stocks[+card.dataset.index];
+        const isSaved=savedSymbols.has(stock.ticker);
+        if(isSaved)savedSymbols.delete(stock.ticker);
+        else savedSymbols.add(stock.ticker);
+        writeStored("watchlist",[...savedSymbols]);
+        recordActivity(isSaved?"Unsaved":"Saved",stock);
+        renderNavBadges();
+        render(currentList());
         return;
       }
       openStock(stocks[+card.dataset.index]);
     });
     document.getElementById("search").addEventListener("input",e=>{
-      let q=e.target.value.toLowerCase();
-      let list=stocks.filter(s=>(s.name+" "+s.ticker).toLowerCase().includes(q));
-      showView("watchlist");
-      render(list);
+      showView("markets");
+      render(currentList());
     });
     document.getElementById("sort").addEventListener("change",e=>{
-      let list=[...stocks];
-      if(e.target.value==="gain")list.sort((a,b)=>b.change-a.change);
-      if(e.target.value==="loss")list.sort((a,b)=>a.change-b.change);
-      if(e.target.value==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
-      if(e.target.value==="market")list.sort((a,b)=>b.market-a.market);
-      render(list);
+      currentSort=e.target.value;
+      render(currentList());
     });
     document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>showView(tab.dataset.tab));
-    document.querySelectorAll(".nav-item").forEach(item=>item.onclick=()=>showView(item.dataset.nav));
+    document.querySelectorAll("[data-nav]").forEach(item=>item.onclick=()=>showView(item.dataset.nav));
     document.querySelectorAll("[data-open-view]").forEach(button=>button.onclick=()=>showView(button.dataset.openView));
-    document.getElementById("homeMovers").innerHTML=[...stocks]
-      .sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))
-      .slice(0,4)
-      .map(s=>`<button class="mover-row" data-index="${stocks.indexOf(s)}"><span class="mover-logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker==="JPM"?"J":s.ticker[0]}</span><span class="mover-name"><strong>${s.name}</strong><small>${s.ticker}</small></span><span class="mover-change ${s.change>=0?"up":"down"}">${s.change>=0?"+":""}${s.change.toFixed(2)}%</span></button>`).join("");
+    renderHomeMovers();
     document.getElementById("homeMovers").addEventListener("click",e=>{
       const mover=e.target.closest(".mover-row");
       if(!mover)return;
@@ -402,10 +700,37 @@
       showView("watchlist");
       openStock(stock);
     });
-    document.getElementById("clearActivity").onclick=()=>{activity.length=0;renderActivity();};
+    document.getElementById("portfolioView").addEventListener("click",e=>{
+      const removeButton=e.target.closest("[data-remove-holding]");
+      if(!removeButton)return;
+      const index=holdings.findIndex(item=>item.ticker===removeButton.dataset.removeHolding);
+      if(index<0)return;
+      const [removed]=holdings.splice(index,1);
+      writeStored("holdings",holdings);
+      renderPortfolio();
+      recordActivity("Holding removed",stocks.find(stock=>stock.ticker===removed.ticker));
+    });
+    document.getElementById("alertsView").addEventListener("click",e=>{
+      const removeButton=e.target.closest("[data-remove-alert]");
+      if(!removeButton)return;
+      const index=alerts.findIndex(alert=>alert.id===removeButton.dataset.removeAlert);
+      if(index<0)return;
+      alerts.splice(index,1);
+      writeStored("alerts",alerts);
+      renderAlerts();
+      renderNavBadges();
+    });
+    document.getElementById("alertTicker").addEventListener("change",renderAlertCompanyOptions);
+    document.getElementById("alertForm").addEventListener("submit",event=>{
+      event.preventDefault();
+      addPriceAlert(document.getElementById("alertTicker").value,document.getElementById("alertDirection").value,Number(document.getElementById("alertTarget").value));
+      renderNavBadges();
+    });
+    document.getElementById("clearActivity").onclick=()=>{activity.length=0;writeStored("activity",activity);renderActivity();};
     document.getElementById("ideaCards").innerHTML=ideas.map((x,i)=>`
       <article class="idea-card"><div class="ticker">${x.ticker}</div><h3>${x.title}</h3><p>${x.reason}</p><span class="risk">${x.risk}</span></article>`).join("");
     renderActivity();
+    renderNavBadges();
     showView("home");
   </script>
 </body>
