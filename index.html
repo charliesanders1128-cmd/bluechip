@@ -113,8 +113,46 @@
     .activity-item p,.activity-empty { color:var(--muted); font-size:12px; }
     .activity-item p { margin:4px 0 0; }
     .activity-time { color:#929dad; font-size:11px; white-space:nowrap; }
+    .home-view[hidden],#marketsView[hidden],.activity-view[hidden] { display:none !important; }
+    .home-hero { min-height:230px; padding:32px 36px; border-radius:16px; color:#fff; background:radial-gradient(circle at 85% 20%,rgba(83,119,187,.36),transparent 30%),linear-gradient(115deg,#17243a,#253b60); display:flex; align-items:center; justify-content:space-between; gap:30px; overflow:hidden; }
+    .home-eyebrow { color:#aebfe0; font-size:10px; font-weight:700; letter-spacing:.13em; }
+    .home-hero h1 { margin-top:12px; font-size:32px; }
+    .home-hero p { max-width:460px; margin:9px 0 20px; color:#c3cee0; font-size:13px; line-height:1.6; }
+    .home-cta { min-height:40px; padding:0 15px; border:0; border-radius:8px; background:#fff; color:#1e3150; font-size:12px; font-weight:700; }
+    .home-cta span,.text-action span { margin-left:7px; }
+    .hero-note { display:flex; align-items:center; gap:13px; min-width:220px; padding:15px 17px; border:1px solid rgba(255,255,255,.17); border-radius:12px; background:rgba(255,255,255,.07); }
+    .hero-note .dot { flex:none; }
+    .hero-note strong,.hero-note span { display:block; }
+    .hero-note strong { font-size:12px; }
+    .hero-note div span { margin-top:4px; color:#c3cee0; font-size:11px; line-height:1.5; }
+    .home-heading { margin:28px 0 14px; align-items:center; }
+    .home-heading h2,.home-card h2 { margin:0; font-family:"Manrope",sans-serif; font-size:17px; letter-spacing:-.3px; }
+    .home-heading .subhead { font-size:11px; }
+    .text-action { border:0; background:transparent; color:#4265a7; font-size:12px; font-weight:700; }
+    .home-view .market-strip { margin-bottom:18px; }
+    .home-lower { display:grid; grid-template-columns:1.15fr .85fr; gap:14px; }
+    .home-card { min-width:0; padding:19px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .home-card-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    .home-card-heading p { margin:5px 0 0; color:var(--muted); font-size:11px; }
+    .movers-list { display:grid; }
+    .mover-row { width:100%; display:flex; align-items:center; gap:10px; padding:11px 2px; border:0; border-top:1px solid #f0f2f6; background:#fff; text-align:left; }
+    .mover-row:hover,.shortcut:hover { background:#f8faff; }
+    .mover-logo { width:32px; height:32px; display:grid; place-items:center; flex:none; border-radius:8px; background:var(--brand); color:var(--brand-text,#fff); font-size:11px; font-weight:800; }
+    .mover-name { min-width:0; flex:1; }
+    .mover-name strong,.mover-name small { display:block; }
+    .mover-name strong { font-size:12px; }
+    .mover-name small { margin-top:3px; color:var(--muted); font-size:10px; }
+    .mover-change { font-size:11px; font-weight:700; }
+    .mover-change.up { color:var(--green); }
+    .mover-change.down { color:var(--red); }
+    .shortcut { width:100%; display:flex; align-items:center; gap:12px; padding:12px 8px; border:0; border-top:1px solid #f0f2f6; border-radius:7px; background:#fff; text-align:left; }
+    .shortcut-icon { width:34px; height:34px; display:grid; place-items:center; flex:none; border-radius:9px; background:#eef3fc; color:#4265a7; font-size:16px; }
+    .shortcut strong,.shortcut small { display:block; }
+    .shortcut strong { color:var(--ink); font-size:12px; }
+    .shortcut small { margin-top:3px; color:var(--muted); font-size:10px; }
+    .shortcut-arrow { margin-left:auto; color:#8d9ab0; }
     @media(max-width:1050px) { .shell { grid-template-columns:74px minmax(0,1fr); } aside { padding-inline:10px; } .brand span,.nav-item span,.profile div:not(.avatar),.side-label { display:none; } .brand { justify-content:center; padding-inline:0; } .nav-item { justify-content:center; } .profile { justify-content:center; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:700px) { .shell { display:block; } aside { display:none; } .topbar { height:62px; padding:0 16px; } .search { width:calc(100% - 120px); } .market-status { font-size:0; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } }
+    @media(max-width:700px) { .shell { display:block; } aside { display:none; } .topbar { height:62px; padding:0 16px; } .search { width:calc(100% - 120px); } .market-status { font-size:0; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -122,7 +160,11 @@
     <aside>
       <div class="brand"><div class="brand-mark">$</div><span>BlueChip</span></div>
       <div class="side-label">Overview</div>
-      <button class="nav-item active" data-nav="markets">
+      <button class="nav-item active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-nav="markets">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
         <span>Markets</span>
       </button>
@@ -154,6 +196,36 @@
         <div class="market-status"><span class="dot"></span> Market open <span>•</span> Closes 4:00 PM</div>
       </div>
       <div class="content">
+        <section class="home-view" id="homeView">
+          <div class="home-hero">
+            <div>
+              <span class="home-eyebrow">BLUECHIP OVERVIEW</span>
+              <h1>Your market, at a glance.</h1>
+              <p>Keep an eye on leading companies and find your next research starting point.</p>
+              <button class="home-cta" data-open-view="watchlist">Explore your watchlist <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-note"><span class="dot"></span><div><strong>One clear view</strong><span>Markets, companies, and ideas in one place.</span></div></div>
+          </div>
+          <div class="heading home-heading"><div><h2>Market overview</h2><p class="subhead">Illustrative index figures</p></div><button class="text-action" data-open-view="markets">View markets <span aria-hidden="true">→</span></button></div>
+          <div class="market-strip">
+            <div class="index-card"><div><label>S&amp;P 500</label><strong>5,914.12</strong></div><span class="mini-change">+0.42%</span></div>
+            <div class="index-card"><div><label>NASDAQ</label><strong>19,257.36</strong></div><span class="mini-change">+0.68%</span></div>
+            <div class="index-card"><div><label>DOW</label><strong>43,221.55</strong></div><span class="mini-change">+0.31%</span></div>
+          </div>
+          <div class="home-lower">
+            <section class="home-card">
+              <div class="home-card-heading"><div><h2>Biggest moves</h2><p>Among your tracked companies</p></div><button class="text-action" data-open-view="watchlist">All stocks <span aria-hidden="true">→</span></button></div>
+              <div class="movers-list" id="homeMovers"></div>
+            </section>
+            <section class="home-card home-shortcuts">
+              <div class="home-card-heading"><div><h2>Pick up where you left off</h2><p>Jump straight into what matters</p></div></div>
+              <button class="shortcut" data-open-view="watchlist"><span class="shortcut-icon">↗</span><span><strong>Your watchlist</strong><small>Browse your tracked companies</small></span><span class="shortcut-arrow">→</span></button>
+              <button class="shortcut" data-open-view="ideas"><span class="shortcut-icon">✦</span><span><strong>Investment ideas</strong><small>Explore research starting points</small></span><span class="shortcut-arrow">→</span></button>
+              <button class="shortcut" data-open-view="activity"><span class="shortcut-icon">◷</span><span><strong>Recent activity</strong><small>See stocks you recently viewed</small></span><span class="shortcut-arrow">→</span></button>
+            </section>
+          </div>
+        </section>
+        <section id="marketsView" hidden>
         <div class="heading">
           <div><h1>Big Tech &amp; Blue Chips</h1><p class="subhead">Track the market’s leading companies</p></div>
           <div class="controls">
@@ -177,6 +249,7 @@
           <div class="ideas-head"><p>Research starting points — not personalized investment advice.</p><button class="show-ideas">Show ideas to research</button></div>
           <div class="ideas-grid" id="ideaCards"></div>
         </div>
+        </section>
         <section class="activity-view" id="activityView" hidden>
           <div class="heading"><div><h1>Activity</h1><p class="subhead">Your recent activity in the stock tracker</p></div><button class="control" id="clearActivity">Clear activity</button></div>
           <div class="activity-list" id="activityList" aria-live="polite"></div>
@@ -222,12 +295,14 @@
         :'<div class="activity-empty">No activity yet. View or save a stock to see it here.</div>';
     }
     function showView(view) {
-      const activityMode=view==="activity", ideasMode=view==="ideas";
+      const homeMode=view==="home", activityMode=view==="activity", ideasMode=view==="ideas";
+      document.getElementById("homeView").hidden=!homeMode;
+      document.getElementById("marketsView").hidden=homeMode||activityMode;
       document.getElementById("activityView").hidden=!activityMode;
       cards.style.display=activityMode||ideasMode?"none":"grid";
       cards.classList.toggle("active",!activityMode&&!ideasMode);
       document.getElementById("ideas").classList.toggle("active",ideasMode);
-      document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab===view));
+      document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab===(view==="markets"||view==="companies"?"watchlist":view)));
       document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.nav===view));
     }
     function sparkline(values,color="#17a66a") {
@@ -297,6 +372,7 @@
     document.getElementById("search").addEventListener("input",e=>{
       let q=e.target.value.toLowerCase();
       let list=stocks.filter(s=>(s.name+" "+s.ticker).toLowerCase().includes(q));
+      showView("watchlist");
       render(list);
     });
     document.getElementById("sort").addEventListener("change",e=>{
@@ -308,14 +384,24 @@
       render(list);
     });
     document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>showView(tab.dataset.tab));
-    document.querySelectorAll(".nav-item").forEach(item=>item.onclick=()=>{
-      const view=item.dataset.nav;
-      showView(view==="activity"||view==="ideas"?view:"watchlist");
+    document.querySelectorAll(".nav-item").forEach(item=>item.onclick=()=>showView(item.dataset.nav));
+    document.querySelectorAll("[data-open-view]").forEach(button=>button.onclick=()=>showView(button.dataset.openView));
+    document.getElementById("homeMovers").innerHTML=[...stocks]
+      .sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))
+      .slice(0,4)
+      .map(s=>`<button class="mover-row" data-index="${stocks.indexOf(s)}"><span class="mover-logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker==="JPM"?"J":s.ticker[0]}</span><span class="mover-name"><strong>${s.name}</strong><small>${s.ticker}</small></span><span class="mover-change ${s.change>=0?"up":"down"}">${s.change>=0?"+":""}${s.change.toFixed(2)}%</span></button>`).join("");
+    document.getElementById("homeMovers").addEventListener("click",e=>{
+      const mover=e.target.closest(".mover-row");
+      if(!mover)return;
+      const stock=stocks[+mover.dataset.index];
+      showView("watchlist");
+      openStock(stock);
     });
     document.getElementById("clearActivity").onclick=()=>{activity.length=0;renderActivity();};
     document.getElementById("ideaCards").innerHTML=ideas.map((x,i)=>`
       <article class="idea-card"><div class="ticker">${x.ticker}</div><h3>${x.title}</h3><p>${x.reason}</p><span class="risk">${x.risk}</span></article>`).join("");
     renderActivity();
+    showView("home");
   </script>
 </body>
 </html>
