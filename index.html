@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlueChip — Stock Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#162139; --muted:#738097; --line:#e8edf3; --soft:#f5f7fa;
+      --green:#17a66a; --red:#dc5c63; --blue:#3b69d8; --navy:#17243a;
+      --panel:#fff; --bg:#f7f9fc;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:"DM Sans",sans-serif; color:var(--ink); background:var(--bg); }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    .shell { min-height:100vh; display:grid; grid-template-columns:232px minmax(0,1fr); }
+    aside { background:#fff; border-right:1px solid var(--line); padding:22px 16px 16px; display:flex; flex-direction:column; }
+    .brand { display:flex; align-items:center; gap:10px; padding:0 8px 25px; font-family:"Manrope",sans-serif; font-size:20px; font-weight:700; letter-spacing:-.5px; }
+    .brand-mark { width:31px; height:31px; border-radius:9px; background:var(--navy); display:grid; place-items:center; color:#fff; font-size:16px; }
+    .side-label { color:#a1aabb; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; padding:12px 10px 7px; }
+    .nav-item { border:0; background:transparent; width:100%; height:42px; display:flex; align-items:center; gap:11px; padding:0 10px; border-radius:9px; color:#69758a; font-weight:600; text-align:left; }
+    .nav-item.active { background:#eef3fc; color:#315da9; }
+    .nav-item svg { width:18px; height:18px; }
+    .profile { margin-top:auto; display:flex; align-items:center; gap:10px; padding:12px 8px 4px; border-top:1px solid var(--line); }
+    .avatar { width:34px; height:34px; border-radius:50%; background:#e8edf7; display:grid; place-items:center; color:#53647d; font-weight:700; }
+    .profile strong { display:block; font-size:13px; }
+    .profile span { display:block; color:var(--muted); font-size:11px; margin-top:2px; }
+    main { min-width:0; }
+    .topbar { height:74px; background:rgba(255,255,255,.92); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 34px; position:sticky; top:0; z-index:5; backdrop-filter:blur(12px); }
+    .search { width:min(420px,44vw); position:relative; }
+    .search svg { position:absolute; width:17px; height:17px; left:13px; top:50%; transform:translateY(-50%); color:#98a3b4; }
+    .search input { width:100%; height:40px; border:1px solid var(--line); border-radius:9px; background:#fafbfc; padding:0 14px 0 40px; color:var(--ink); outline:none; }
+    .search input:focus { border-color:#b9c8e6; background:#fff; box-shadow:0 0 0 3px #edf2fb; }
+    .market-status { display:flex; align-items:center; gap:8px; color:#6f7b8d; font-size:12px; }
+    .dot { width:7px; height:7px; background:#28ae78; border-radius:50%; box-shadow:0 0 0 3px #dff3ea; }
+    .content { max-width:1320px; margin:0 auto; padding:30px 34px 42px; }
+    .heading { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:22px; }
+    h1 { margin:0; font-family:"Manrope",sans-serif; font-size:28px; letter-spacing:-1px; }
+    .subhead { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .controls { display:flex; gap:8px; }
+    .control { height:38px; border:1px solid var(--line); border-radius:8px; background:#fff; color:#66738a; display:flex; align-items:center; gap:8px; padding:0 11px; font-size:12px; font-weight:600; }
+    .control select { border:0; background:transparent; color:inherit; outline:none; }
+    .control svg { width:15px; height:15px; }
+    .tabs { height:43px; display:flex; align-items:flex-end; gap:24px; border-bottom:1px solid var(--line); margin-bottom:20px; }
+    .tab { height:43px; border:0; background:transparent; color:#8791a2; font-weight:700; font-size:13px; padding:0 2px; border-bottom:2px solid transparent; }
+    .tab.active { color:var(--ink); border-bottom-color:var(--navy); }
+    .market-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+    .index-card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; }
+    .index-card label { display:block; color:#8a95a6; font-size:11px; margin-bottom:4px; }
+    .index-card strong { font-size:16px; }
+    .mini-change { font-size:12px; color:var(--green); font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .stock-card { border:1px solid var(--line); background:#fff; border-radius:12px; padding:16px; min-height:166px; position:relative; overflow:hidden; transition:.18s ease; }
+    .stock-card:hover { transform:translateY(-2px); border-color:#d6deea; box-shadow:0 10px 24px rgba(27,45,78,.07); }
+    .stock-card.selected { border-color:#b7c6e5; box-shadow:0 0 0 2px #edf2fb; }
+    .card-head { display:flex; align-items:flex-start; justify-content:space-between; }
+    .company { display:flex; align-items:center; gap:10px; }
+    .logo { width:38px; height:38px; border-radius:9px; display:grid; place-items:center; background:var(--brand); color:var(--brand-text,#fff); font-weight:800; font-size:13px; }
+    .company h3 { margin:0 0 3px; font-size:14px; }
+    .ticker { color:#929dad; font-size:11px; letter-spacing:.04em; }
+    .star { width:31px; height:31px; border:0; border-radius:8px; background:#f7f8fa; color:#adb5c2; display:grid; place-items:center; }
+    .star svg { width:14px; height:14px; }
+    .star.saved { color:#f0a51a; background:#fff7e8; }
+    .price-row { display:flex; align-items:flex-end; justify-content:space-between; margin-top:22px; }
+    .price { font-family:"Manrope",sans-serif; font-size:24px; letter-spacing:-.7px; }
+    .change { font-size:12px; font-weight:700; padding:5px 7px; border-radius:6px; }
+    .change.up { color:#168a5d; background:#eaf7f1; }
+    .change.down { color:#b85259; background:#fdeeee; }
+    .spark { height:30px; margin-top:8px; width:100%; }
+    .spark svg { width:100%; height:100%; overflow:visible; }
+    .panel-backdrop { position:fixed; inset:0; background:rgba(17,29,48,.12); z-index:20; opacity:0; pointer-events:none; transition:.2s; }
+    .detail-panel { position:fixed; z-index:21; right:0; top:0; bottom:0; width:min(430px,94vw); background:#fff; box-shadow:-14px 0 38px rgba(23,36,58,.12); padding:24px; transform:translateX(100%); transition:.28s cubic-bezier(.2,.8,.2,1); overflow:auto; }
+    .panel-open .panel-backdrop { opacity:1; pointer-events:auto; }
+    .panel-open .detail-panel { transform:translateX(0); }
+    .panel-close { position:absolute; right:20px; top:20px; width:34px; height:34px; border:1px solid var(--line); background:#fff; border-radius:8px; color:#738097; }
+    .detail-company { display:flex; align-items:center; gap:12px; margin:4px 0 24px; }
+    .detail-company .logo { width:48px; height:48px; }
+    .detail-company h2 { margin:0 0 3px; font-size:18px; }
+    .detail-company span { color:var(--muted); font-size:12px; }
+    .detail-price { font-family:"Manrope",sans-serif; font-size:38px; letter-spacing:-1.5px; }
+    .detail-change { margin:5px 0 18px; font-weight:700; }
+    .chart { height:160px; border:1px solid var(--line); border-radius:10px; background:linear-gradient(180deg,#fbfcfe,#fff); padding:12px; margin-bottom:18px; }
+    .chart svg { width:100%; height:100%; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:10px; }
+    .stat { padding:13px 14px; border-bottom:1px solid var(--line); }
+    .stat:nth-child(odd) { border-right:1px solid var(--line); }
+    .stat:nth-last-child(-n+2) { border-bottom:0; }
+    .stat label { color:#929dad; font-size:11px; display:block; margin-bottom:4px; }
+    .stat strong { font-size:13px; }
+    .panel-actions { display:flex; gap:9px; margin-top:18px; }
+    .refresh { flex:1; height:42px; border:0; border-radius:8px; background:var(--navy); color:#fff; font-weight:700; }
+    .chart-link { height:42px; border:1px solid var(--line); background:#fff; border-radius:8px; padding:0 13px; color:#657188; font-weight:700; text-decoration:none; display:grid; place-items:center; }
+    .ideas { display:none; }
+    .ideas.active { display:block; }
+    .watchlist.active { display:grid; }
+    .watchlist { display:none; }
+    .ideas-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .idea-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
+    .idea-card h3 { margin:12px 0 6px; font-size:15px; }
+    .idea-card p { color:var(--muted); font-size:12px; line-height:1.6; margin:0; }
+    .risk { display:inline-block; margin-top:12px; color:#9a7442; background:#fff7e8; padding:5px 8px; border-radius:6px; font-size:11px; font-weight:700; }
+    .ideas-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .ideas-head p { color:var(--muted); font-size:12px; }
+    .show-ideas { height:38px; border:0; border-radius:8px; background:var(--navy); color:#fff; padding:0 13px; font-weight:700; font-size:12px; }
+    .activity-list { display:grid; gap:10px; }
+    .activity-item,.activity-empty { background:#fff; border:1px solid var(--line); border-radius:10px; padding:15px 16px; }
+    .activity-item { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .activity-item strong { font-size:13px; }
+    .activity-item p,.activity-empty { color:var(--muted); font-size:12px; }
+    .activity-item p { margin:4px 0 0; }
+    .activity-time { color:#929dad; font-size:11px; white-space:nowrap; }
+    @media(max-width:1050px) { .shell { grid-template-columns:74px minmax(0,1fr); } aside { padding-inline:10px; } .brand span,.nav-item span,.profile div:not(.avatar),.side-label { display:none; } .brand { justify-content:center; padding-inline:0; } .nav-item { justify-content:center; } .profile { justify-content:center; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:700px) { .shell { display:block; } aside { display:none; } .topbar { height:62px; padding:0 16px; } .search { width:calc(100% - 120px); } .market-status { font-size:0; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><div class="brand-mark">$</div><span>BlueChip</span></div>
+      <div class="side-label">Overview</div>
+      <button class="nav-item active" data-nav="markets">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Markets</span>
+      </button>
+      <button class="nav-item" data-nav="watchlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>
+        <span>Watchlist</span>
+      </button>
+      <button class="nav-item" data-nav="activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Activity</span>
+      </button>
+      <div class="side-label">Discover</div>
+      <button class="nav-item" data-nav="ideas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>
+        <span>Investment Ideas</span>
+      </button>
+      <button class="nav-item" data-nav="companies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>
+        <span>Companies</span>
+      </button>
+      <div class="profile"><div class="avatar">CS</div><div><strong>Charles Sanders</strong><span>Personal account</span></div></div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" placeholder="Search stocks, companies, or symbols">
+        </div>
+        <div class="market-status"><span class="dot"></span> Market open <span>•</span> Closes 4:00 PM</div>
+      </div>
+      <div class="content">
+        <div class="heading">
+          <div><h1>Big Tech &amp; Blue Chips</h1><p class="subhead">Track the market’s leading companies</p></div>
+          <div class="controls">
+            <div class="control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M7 12h10m-7 5h4"/></svg>
+              <select id="sort"><option value="market">Sort: Market cap</option><option value="gain">Biggest gain</option><option value="loss">Biggest loss</option><option value="name">Name A–Z</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="watchlist">Watchlist <span id="count">10</span></button>
+          <button class="tab" data-tab="ideas">Investment ideas</button>
+        </div>
+        <div class="market-strip">
+          <div class="index-card"><div><label>S&amp;P 500</label><strong>5,914.12</strong></div><span class="mini-change">+0.42%</span></div>
+          <div class="index-card"><div><label>NASDAQ</label><strong>19,257.36</strong></div><span class="mini-change">+0.68%</span></div>
+          <div class="index-card"><div><label>DOW</label><strong>43,221.55</strong></div><span class="mini-change">+0.31%</span></div>
+        </div>
+        <div class="grid watchlist active" id="cards"></div>
+        <div class="ideas" id="ideas">
+          <div class="ideas-head"><p>Research starting points — not personalized investment advice.</p><button class="show-ideas">Show ideas to research</button></div>
+          <div class="ideas-grid" id="ideaCards"></div>
+        </div>
+        <section class="activity-view" id="activityView" hidden>
+          <div class="heading"><div><h1>Activity</h1><p class="subhead">Your recent activity in the stock tracker</p></div><button class="control" id="clearActivity">Clear activity</button></div>
+          <div class="activity-list" id="activityList" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="panel-backdrop" id="backdrop"></div>
+  <aside class="detail-panel" id="panel" aria-label="Stock details">
+    <button class="panel-close" id="close">×</button>
+    <div id="detail"></div>
+  </aside>
+  <script>
+    const stocks=[
+      {name:"Apple",ticker:"AAPL",price:244.60,change:1.24,market:3.67,open:241.12,prev:241.61,range:"239.18 — 246.31",year:"164.08 — 260.10",cap:"$3.67T",vol:"42.8M",brand:"#1d1d1f",text:"#fff",spark:[12,14,13,16,15,18,17,20,19,22,21,24]},
+      {name:"Microsoft",ticker:"MSFT",price:418.79,change:.86,market:3.11,open:414.44,prev:415.23,range:"412.82 — 420.71",year:"344.77 — 468.35",cap:"$3.11T",vol:"18.2M",brand:"#1478b8",text:"#fff",spark:[16,15,17,17,19,18,21,20,22,21,23,25]},
+      {name:"NVIDIA",ticker:"NVDA",price:138.85,change:-1.18,market:3.39,open:140.31,prev:140.51,range:"137.61 — 142.04",year:"45.01 — 152.89",cap:"$3.39T",vol:"221.4M",brand:"#76b900",text:"#fff",spark:[24,25,23,22,24,21,20,22,19,18,20,17]},
+      {name:"Alphabet",ticker:"GOOGL",price:175.98,change:.64,market:2.16,open:174.12,prev:174.86,range:"173.69 — 177.20",year:"127.90 — 191.75",cap:"$2.16T",vol:"26.1M",brand:"#4285f4",text:"#fff",spark:[14,15,14,16,18,17,19,18,20,21,20,22]},
+      {name:"Amazon",ticker:"AMZN",price:207.86,change:1.72,market:2.18,open:204.10,prev:204.35,range:"203.90 — 209.17",year:"151.61 — 215.90",cap:"$2.18T",vol:"31.7M",brand:"#ff9900",text:"#17243a",spark:[13,14,16,15,18,19,18,21,20,23,22,25]},
+      {name:"Meta",ticker:"META",price:578.13,change:-.48,market:1.46,open:581.00,prev:580.92,range:"574.36 — 584.72",year:"313.66 — 602.95",cap:"$1.46T",vol:"11.9M",brand:"#0866ff",text:"#fff",spark:[23,22,24,23,21,20,22,19,18,20,19,18]},
+      {name:"Tesla",ticker:"TSLA",price:355.84,change:2.91,market:1.14,open:346.25,prev:345.78,range:"344.66 — 359.52",year:"138.80 — 358.64",cap:"$1.14T",vol:"89.3M",brand:"#e82127",text:"#fff",spark:[10,12,11,14,13,16,19,18,21,23,22,26]},
+      {name:"Berkshire Hathaway",ticker:"BRK.B",price:454.81,change:.32,market:.98,open:453.20,prev:453.36,range:"451.42 — 455.90",year:"354.60 — 467.11",cap:"$981B",vol:"3.1M",brand:"#5d7291",text:"#fff",spark:[17,18,17,19,18,20,19,21,20,21,22,22]},
+      {name:"JPMorgan Chase",ticker:"JPM",price:242.31,change:-.21,market:.68,open:243.10,prev:242.82,range:"241.44 — 244.36",year:"179.20 — 244.52",cap:"$683B",vol:"7.8M",brand:"#1f5c85",text:"#fff",spark:[22,21,22,20,21,19,20,18,19,18,17,18]},
+      {name:"Walmart",ticker:"WMT",price:90.04,change:.74,market:.72,open:89.28,prev:89.38,range:"89.12 — 90.52",year:"64.95 — 93.17",cap:"$724B",vol:"14.5M",brand:"#0071ce",text:"#fff",spark:[15,16,15,17,16,18,17,19,18,20,21,22]}
+    ];
+    const ideas=[
+      {ticker:"VTI",title:"Total Market ETF",risk:"Medium — broad market exposure",reason:"A simple way to hold thousands of U.S. companies in one fund."},
+      {ticker:"AAPL",title:"Apple",risk:"Medium — concentrated in devices",reason:"Strong recurring revenue and ecosystem-driven customer retention."},
+      {ticker:"JNJ",title:"Johnson & Johnson",risk:"Low–Medium — litigation exposure",reason:"Defensive health-care exposure with a long dividend history."},
+      {ticker:"MSFT",title:"Microsoft",risk:"Medium — valuation sensitivity",reason:"Cloud, software, and AI growth supported by durable cash flow."}
+    ];
+    const cards=document.getElementById("cards");
+    const activity=[];
+    function recordActivity(action,s) {
+      activity.unshift({action,ticker:s.ticker,name:s.name,time:new Date()});
+      activity.splice(30);
+      renderActivity();
+    }
+    function renderActivity() {
+      const list=document.getElementById("activityList");
+      list.innerHTML=activity.length?activity.map(item=>`
+        <article class="activity-item"><div><strong>${item.action}: ${item.name} (${item.ticker})</strong><p>${item.action==="Viewed"?"Opened company details":item.action==="Quote refreshed"?"Updated the displayed sample quote":item.action==="Saved"?"Added to your saved stocks":"Removed from your saved stocks"}</p></div><time class="activity-time">${item.time.toLocaleString()}</time></article>`).join("")
+        :'<div class="activity-empty">No activity yet. View or save a stock to see it here.</div>';
+    }
+    function showView(view) {
+      const activityMode=view==="activity", ideasMode=view==="ideas";
+      document.getElementById("activityView").hidden=!activityMode;
+      cards.style.display=activityMode||ideasMode?"none":"grid";
+      cards.classList.toggle("active",!activityMode&&!ideasMode);
+      document.getElementById("ideas").classList.toggle("active",ideasMode);
+      document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab===view));
+      document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.nav===view));
+    }
+    function sparkline(values,color="#17a66a") {
+      const w=260,h=30,min=Math.min(...values),max=Math.max(...values);
+      const pts=values.map((v,i)=>`${i*(w/(values.length-1))},${h-((v-min)/(max-min||1))*h}`).join(" ");
+      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/></svg>`;
+    }
+    function render(list=stocks) {
+      cards.innerHTML=list.map((s,i)=>`
+        <article class="stock-card" data-index="${stocks.indexOf(s)}" data-name="${s.name} ${s.ticker}">
+          <div class="card-head">
+            <div class="company"><div class="logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker==="JPM"?"J":s.ticker.substring(0,1)}</div>
+              <div><h3>${s.name}</h3><span class="ticker">${s.ticker}</span></div></div>
+            <button class="star" aria-label="Save ${s.name}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+            </button>
+          </div>
+          <div class="price-row"><div class="price">$${s.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div><span class="change ${s.change>=0?"up":"down"}">${s.change>=0?"↗":"↘"} ${Math.abs(s.change).toFixed(2)}%</span></div>
+          <div class="spark">${sparkline(s.spark,s.change>=0?"#17a66a":"#dc5c63")}</div>
+        </article>`).join("");
+    }
+    function openStock(s,trackView=true) {
+      document.querySelectorAll(".stock-card").forEach(c=>c.classList.toggle("selected",+c.dataset.index===stocks.indexOf(s)));
+      document.getElementById("detail").innerHTML=`
+        <div class="detail-company"><div class="logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker.substring(0,1)}</div><div><h2>${s.name}</h2><span>${s.ticker} · NASDAQ</span></div></div>
+        <div class="detail-price">$${s.price.toFixed(2)}</div>
+        <div class="detail-change" style="color:${s.change>=0?"#168a5d":"#b85259"}">${s.change>=0?"▲":"▼"} ${s.change>=0?"+":""}${s.change.toFixed(2)}% today</div>
+        <div class="chart">${sparkline(s.spark,s.change>=0?"#17a66a":"#dc5c63").replace("<svg ","<svg ")}</div>
+        <div class="stats">
+          <div class="stat"><label>Open</label><strong>$${s.open.toFixed(2)}</strong></div>
+          <div class="stat"><label>Previous close</label><strong>$${s.prev.toFixed(2)}</strong></div>
+          <div class="stat"><label>Day range</label><strong>${s.range}</strong></div>
+          <div class="stat"><label>52-week range</label><strong>${s.year}</strong></div>
+          <div class="stat"><label>Market cap</label><strong>${s.cap}</strong></div>
+          <div class="stat"><label>Volume</label><strong>${s.vol}</strong></div>
+        </div>
+        <div class="panel-actions"><button class="refresh" id="refresh">Refresh quote</button><a class="chart-link" href="https://finance.yahoo.com/quote/${s.ticker}" target="_blank">Live chart ↗</a></div>`;
+      document.body.classList.add("panel-open");
+      if(trackView)recordActivity("Viewed",s);
+      document.getElementById("refresh").onclick=()=>{
+        s.price += (Math.random()-.48)*.65;
+        s.change += (Math.random()-.5)*.08;
+        recordActivity("Quote refreshed",s);
+        openStock(s,false); render(currentList());
+      };
+    }
+    function closePanel(){ document.body.classList.remove("panel-open"); document.querySelectorAll(".stock-card").forEach(c=>c.classList.remove("selected")); }
+    document.getElementById("backdrop").onclick=closePanel;
+    document.getElementById("close").onclick=closePanel;
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel()});
+    function currentList(){
+      const q=document.getElementById("search").value.toLowerCase();
+      return stocks.filter(s=>(`${s.name} ${s.ticker}`).toLowerCase().includes(q));
+    }
+    render();
+    cards.addEventListener("click",e=>{
+      const card=e.target.closest(".stock-card");
+      if(!card)return;
+      if(e.target.closest(".star")){
+        const star=e.target.closest(".star");
+        star.classList.toggle("saved");
+        recordActivity(star.classList.contains("saved")?"Saved":"Unsaved",stocks[+card.dataset.index]);
+        return;
+      }
+      openStock(stocks[+card.dataset.index]);
+    });
+    document.getElementById("search").addEventListener("input",e=>{
+      let q=e.target.value.toLowerCase();
+      let list=stocks.filter(s=>(s.name+" "+s.ticker).toLowerCase().includes(q));
+      render(list);
+    });
+    document.getElementById("sort").addEventListener("change",e=>{
+      let list=[...stocks];
+      if(e.target.value==="gain")list.sort((a,b)=>b.change-a.change);
+      if(e.target.value==="loss")list.sort((a,b)=>a.change-b.change);
+      if(e.target.value==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+      if(e.target.value==="market")list.sort((a,b)=>b.market-a.market);
+      render(list);
+    });
+    document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>showView(tab.dataset.tab));
+    document.querySelectorAll(".nav-item").forEach(item=>item.onclick=()=>{
+      const view=item.dataset.nav;
+      showView(view==="activity"||view==="ideas"?view:"watchlist");
+    });
+    document.getElementById("clearActivity").onclick=()=>{activity.length=0;renderActivity();};
+    document.getElementById("ideaCards").innerHTML=ideas.map((x,i)=>`
+      <article class="idea-card"><div class="ticker">${x.ticker}</div><h3>${x.title}</h3><p>${x.reason}</p><span class="risk">${x.risk}</span></article>`).join("");
+    renderActivity();
+  </script>
+</body>
+</html>
