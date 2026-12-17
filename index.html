@@ -219,6 +219,17 @@
     #ideas.view-enter .idea-card:nth-child(4) { animation-delay:135ms; }
     @keyframes view-enter { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
     @keyframes card-enter { from { opacity:0; transform:translateY(9px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+    body.notice-open { overflow:hidden; }
+    .demo-notice { position:fixed; z-index:50; inset:0; display:grid; place-items:center; padding:22px; }
+    .demo-notice[hidden] { display:none !important; }
+    .demo-notice-scrim { position:absolute; inset:0; background:rgba(15,26,44,.58); backdrop-filter:blur(5px); }
+    .demo-notice-dialog { position:relative; width:min(480px,100%); padding:30px; border:1px solid rgba(255,255,255,.7); border-radius:18px; background:#fff; box-shadow:0 28px 80px rgba(8,19,37,.28); animation:notice-enter .3s cubic-bezier(.2,.7,.25,1) both; }
+    .demo-notice-dialog h2 { margin:12px 0 8px; font-family:"Manrope",sans-serif; font-size:25px; letter-spacing:-.7px; }
+    .demo-notice-dialog p { margin:0; color:#66738a; font-size:13px; line-height:1.7; }
+    .notice-data { margin:17px 0; padding:12px 13px; border-radius:9px; background:#f4f7fb; color:#596981; font-size:11px; line-height:1.55; }
+    .demo-notice-dialog .primary-button { width:100%; height:43px; font-size:12px; }
+    .demo-notice-dialog small { display:block; margin-top:12px; color:#8a95a6; font-size:10px; text-align:center; }
+    @keyframes notice-enter { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     @media(max-width:1050px) { .shell { grid-template-columns:74px minmax(0,1fr); } aside { padding-inline:10px; } .brand span,.nav-item span,.profile div:not(.avatar),.side-label { display:none; } .brand { justify-content:center; padding-inline:0; } .nav-item { justify-content:center; } .profile { justify-content:center; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:700px) { .shell { display:block; padding-bottom:68px; } .shell > aside { display:none; } .topbar { height:62px; padding:0 16px; gap:12px; } .mobile-home { display:grid; } .search { width:auto; flex:1; } .market-status { display:none; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower { grid-template-columns:1fr; } .portfolio-summary { grid-template-columns:1fr; gap:8px; } .summary-card { padding:13px 15px; } .summary-card strong { font-size:19px; } .alert-form { grid-template-columns:1fr 1fr; } .alert-form .primary-button { grid-column:1/-1; } .holding-metric { min-width:70px; } .mobile-nav { position:fixed; z-index:10; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,1fr); min-height:62px; padding:5px 6px max(5px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:rgba(255,255,255,.97); backdrop-filter:blur(12px); } .mobile-nav-item { display:grid; justify-items:center; align-content:center; gap:3px; border:0; border-radius:7px; background:transparent; color:#8490a2; font-size:9px; font-weight:600; } .mobile-nav-item span { font-size:17px; line-height:1; } .mobile-nav-item.active { color:#315da9; background:#eef3fc; } }
@@ -374,6 +385,17 @@
   </div>
   <div class="panel-backdrop" id="backdrop"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="demo-notice" id="demoNotice" hidden>
+    <div class="demo-notice-scrim"></div>
+    <section class="demo-notice-dialog" role="dialog" aria-modal="true" aria-labelledby="demoNoticeTitle" aria-describedby="demoNoticeCopy">
+      <span class="home-eyebrow">BLUECHIP · DEMO</span>
+      <h2 id="demoNoticeTitle">Before you continue</h2>
+      <p id="demoNoticeCopy">BlueChip is a sample stock-tracking demo. It does not execute trades, connect to brokers, handle crypto, or facilitate rug pulls. Prices and alerts are simulated, and this is not investment advice.</p>
+      <div class="notice-data">Portfolio details and this acknowledgement are saved only in this browser.</div>
+      <button class="primary-button" id="acknowledgeDemo" type="button">I understand — enter demo</button>
+      <small>This app stores your acknowledgement locally and does not set a cookie.</small>
+    </section>
+  </div>
   <aside class="detail-panel" id="panel" aria-label="Stock details">
     <button class="panel-close" id="close">×</button>
     <div id="detail"></div>
@@ -770,6 +792,26 @@
     renderActivity();
     renderNavBadges();
     showView("home");
+    const demoNotice=document.getElementById("demoNotice");
+    if(readStored("demo-ack",false)!==true) {
+      demoNotice.hidden=false;
+      document.body.classList.add("notice-open");
+      requestAnimationFrame(()=>document.getElementById("acknowledgeDemo").focus());
+    }
+    document.getElementById("acknowledgeDemo").addEventListener("click",()=>{
+      const saved=writeStored("demo-ack",true);
+      demoNotice.hidden=true;
+      document.body.classList.remove("notice-open");
+      if(!saved)showToast("Acknowledgement saved for this visit only; this notice may reappear.");
+    });
+    document.addEventListener("keydown",event=>{
+      if(demoNotice.hidden)return;
+      if(event.key==="Escape")event.preventDefault();
+      if(event.key==="Tab") {
+        event.preventDefault();
+        document.getElementById("acknowledgeDemo").focus();
+      }
+    });
   </script>
 </body>
 </html>
