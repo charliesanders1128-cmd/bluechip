@@ -1,13 +1,13 @@
 import { createServer } from "node:http";
 
-const apiKey = process.env.OPENAI_API_KEY?.trim();
+const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
 const allowedOrigins = (process.env.BLUECHIP_ALLOWED_ORIGINS ?? "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
 const port = Number(process.env.PORT ?? 8787);
 const host = process.env.HOST ?? "0.0.0.0";
-const model = process.env.OPENAI_MODEL ?? "gpt-4.1-mini";
+const model = process.env.ANTHROPIC_MODEL?.trim();
 const maxBodyBytes = 10_000;
 const rateWindowMs = 10 * 60 * 1000;
 const rateLimit = 20;
@@ -36,7 +36,11 @@ function validOrigin(origin) {
 }
 
 if (!apiKey) {
-  console.error("Set OPENAI_API_KEY in the backend environment.");
+  console.error("Set ANTHROPIC_API_KEY in the backend environment.");
+  process.exit(1);
+}
+if (!model) {
+  console.error("Set ANTHROPIC_MODEL to a model ID enabled for your API account.");
   process.exit(1);
 }
 if (!allowedOrigins.length || allowedOrigins.some((origin) => !validOrigin(origin))) {
@@ -181,18 +185,18 @@ const server = createServer(async (request, response) => {
 
     let upstream;
     try {
-      upstream = await fetch("https://api.openai.com/v1/responses", {
+      upstream = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${apiKey}`,
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           model,
-          instructions,
-          input: messages,
-          max_output_tokens: 500,
-          store: false,
+          system: instructions,
+          messages,
+          max_tokens: 500,
         }),
         signal: AbortSignal.timeout(30_000),
       });
@@ -202,16 +206,14 @@ const server = createServer(async (request, response) => {
       return;
     }
     if (!upstream.ok) {
-      console.error(`OpenAI request failed with status ${upstream.status}.`);
+      console.error(`Anthropic request failed with status ${upstream.status}.`);
       respond(response, 502, { error: "The AI service could not complete the request." }, origin);
       return;
     }
 
     const result = await upstream.json();
-    const reply = (result.output ?? [])
-      .filter((item) => item.type === "message" && item.role === "assistant")
-      .flatMap((item) => item.content ?? [])
-      .filter((item) => item.type === "output_text" && typeof item.text === "string")
+    const reply = (result.content ?? [])
+      .filter((item) => item.type === "text" && typeof item.text === "string")
       .map((item) => item.text)
       .join("\n")
       .trim();
