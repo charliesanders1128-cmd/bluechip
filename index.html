@@ -206,7 +206,7 @@
     .toast { position:fixed; z-index:40; left:50%; bottom:22px; max-width:min(460px,calc(100vw - 32px)); padding:12px 16px; transform:translate(-50%,20px); opacity:0; pointer-events:none; border-radius:9px; background:#17243a; color:#fff; font-size:12px; box-shadow:0 8px 24px rgba(23,36,58,.2); transition:.2s; }
     .toast.visible { transform:translate(-50%,0); opacity:1; }
     .mobile-nav { display:none; }
-    .home-view[hidden],#marketsView[hidden],.activity-view[hidden],#portfolioView[hidden],#alertsView[hidden],#riskLabView[hidden] { display:none !important; }
+    .home-view[hidden],#marketsView[hidden],.activity-view[hidden],#portfolioView[hidden],#alertsView[hidden],#riskLabView[hidden],#assistantView[hidden] { display:none !important; }
     .risk-banner { display:grid; gap:5px; margin-bottom:14px; padding:14px 16px; border:1px solid #f0dfc0; border-radius:11px; background:#fffaf0; color:#715b35; font-size:12px; line-height:1.55; }
     .risk-banner strong { font-size:12px; }
     .risk-lab-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:start; gap:14px; }
@@ -231,6 +231,25 @@
     .risk-result-item.positive strong { color:#168a5d; }
     .risk-checklist ol { display:grid; gap:12px; margin:4px 0 16px; padding-left:19px; color:#55637b; font-size:11px; line-height:1.55; }
     .risk-disclaimer { margin:0; padding-top:12px; border-top:1px solid var(--line); color:#8994a5; font-size:10px; line-height:1.55; }
+    .assistant-grid { display:grid; grid-template-columns:minmax(0,1fr) 260px; align-items:start; gap:14px; }
+    .assistant-log { display:grid; gap:10px; max-height:430px; overflow:auto; padding:2px; }
+    .assistant-message { max-width:90%; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+    .assistant-message.user { justify-self:end; border-color:#dbe5f7; background:#f2f6fd; }
+    .assistant-message.notice { max-width:100%; border-color:#f0dfc0; background:#fffaf0; color:#715b35; }
+    .assistant-message strong { display:block; margin-bottom:5px; font-size:11px; }
+    .assistant-message p { margin:0; color:#59677e; font-size:12px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .assistant-message.notice p { color:inherit; }
+    .assistant-compose { display:grid; gap:9px; margin-top:14px; }
+    .assistant-compose select,.assistant-compose textarea,.assistant-endpoint-form input { width:100%; min-width:0; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:inherit; }
+    .assistant-compose select { height:38px; padding:0 10px; }
+    .assistant-compose textarea { min-height:82px; resize:vertical; padding:10px; font-size:12px; }
+    .assistant-compose-actions { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .assistant-compose-actions small,.assistant-setup-copy { color:var(--muted); font-size:10px; line-height:1.55; }
+    .assistant-endpoint-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:12px; }
+    .assistant-endpoint-form input { height:38px; padding:0 10px; font-size:11px; }
+    .assistant-side p { color:#66738a; font-size:11px; line-height:1.6; }
+    .assistant-side .risk-disclaimer { margin-top:14px; }
+    .assistant-endpoint-form label { grid-column:1/-1; }
     .view-enter { animation:view-enter .34s cubic-bezier(.2,.7,.25,1); }
     #cards.view-enter .stock-card { animation:card-enter .36s cubic-bezier(.2,.7,.25,1) backwards; }
     #cards.view-enter .stock-card:nth-child(2) { animation-delay:25ms; }
@@ -258,6 +277,7 @@
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     @media(max-width:1050px) { .shell { grid-template-columns:74px minmax(0,1fr); } aside { padding-inline:10px; } .brand span,.nav-item span,.profile div:not(.avatar),.side-label { display:none; } .brand { justify-content:center; padding-inline:0; } .nav-item { justify-content:center; } .profile { justify-content:center; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:700px) { .shell { display:block; padding-bottom:68px; } .shell > aside { display:none; } .topbar { height:62px; padding:0 16px; gap:12px; } .mobile-home { display:grid; } .search { width:auto; flex:1; } .market-status { display:none; } .content { padding:22px 16px 36px; } h1 { font-size:23px; } .heading { align-items:flex-start; } .controls { display:none; } .market-strip { grid-template-columns:1fr; } .index-card:nth-child(n+3) { display:none; } .grid,.ideas-grid { grid-template-columns:1fr; } .tabs { margin-bottom:16px; } .home-hero { padding:26px 22px; min-height:0; } .home-hero h1 { font-size:26px; } .hero-note { display:none; } .home-lower,.risk-lab-grid { grid-template-columns:1fr; } .portfolio-summary { grid-template-columns:1fr; gap:8px; } .summary-card { padding:13px 15px; } .summary-card strong { font-size:19px; } .alert-form { grid-template-columns:1fr 1fr; } .alert-form .primary-button { grid-column:1/-1; } .holding-metric { min-width:70px; } .mobile-nav { position:fixed; z-index:10; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(6,1fr); min-height:62px; padding:5px 4px max(5px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:rgba(255,255,255,.97); backdrop-filter:blur(12px); } .mobile-nav-item { display:grid; justify-items:center; align-content:center; gap:3px; border:0; border-radius:7px; background:transparent; color:#8490a2; font-size:8px; font-weight:600; } .mobile-nav-item span { font-size:17px; line-height:1; } .mobile-nav-item.active { color:#315da9; background:#eef3fc; } }
+    @media(max-width:700px) { .mobile-nav { grid-template-columns:repeat(7,minmax(0,1fr)); } .assistant-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -293,6 +313,10 @@
       <button class="nav-item" data-nav="riskLab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
         <span>Risk Lab</span>
+      </button>
+      <button class="nav-item" data-nav="assistant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M3 12h3m12 0h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="5"/></svg>
+        <span>AI Assistant</span>
       </button>
       <button class="nav-item" data-nav="ideas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>
@@ -343,6 +367,7 @@
               <button class="shortcut" data-open-view="watchlist"><span class="shortcut-icon">↗</span><span><strong>Your watchlist</strong><small>Browse your tracked companies</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="alerts"><span class="shortcut-icon">⌁</span><span><strong>Price alerts</strong><small>Set thresholds for sample quotes</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="ideas"><span class="shortcut-icon">✦</span><span><strong>Investment ideas</strong><small>Explore research starting points</small></span><span class="shortcut-arrow">→</span></button>
+              <button class="shortcut" data-open-view="assistant"><span class="shortcut-icon">✧</span><span><strong>AI Assistant</strong><small>Ask educational trading and research questions</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="riskLab"><span class="shortcut-icon">!</span><span><strong>Rug-pull Risk Lab</strong><small>Practice spotting warning signs</small></span><span class="shortcut-arrow">→</span></button>
               <button class="shortcut" data-open-view="activity"><span class="shortcut-icon">◷</span><span><strong>Recent activity</strong><small>See stocks you recently viewed</small></span><span class="shortcut-arrow">→</span></button>
             </section>
@@ -429,6 +454,35 @@
             </section>
           </div>
         </section>
+        <section id="assistantView" hidden>
+          <div class="heading"><div><h1>AI Assistant</h1><p class="subhead">Explore trading concepts and research questions with an OpenAI-powered assistant.</p></div></div>
+          <div class="risk-banner"><strong>Educational support only</strong><span>Not personalized investment advice. The assistant cannot place trades and has no live prices or news. Avoid sharing sensitive or identifying information. Your prompts are sent to the backend you configure and then to OpenAI.</span></div>
+          <div class="assistant-grid">
+            <section class="content-card">
+              <div class="section-title"><div><h2>Ask a question</h2><p>Use it to understand concepts, compare risks, or plan further research.</p></div></div>
+              <div class="assistant-log" id="assistantLog" aria-live="polite" aria-relevant="additions text">
+                <article class="assistant-message"><strong>BlueChip Assistant</strong><p>I can explain trading concepts and suggest research questions. I don’t make personalized buy, sell, or hold recommendations.</p></article>
+              </div>
+              <form class="assistant-compose" id="assistantForm">
+                <label class="assistant-setup-copy" for="assistantCompany">Optional company context</label>
+                <select id="assistantCompany"><option value="">No company selected</option></select>
+                <label class="assistant-setup-copy" for="assistantQuestion">Your question</label>
+                <textarea id="assistantQuestion" maxlength="1200" required placeholder="For example: What risks should I research before trading a technology stock?"></textarea>
+                <div class="assistant-compose-actions"><small>Keep it general; sample data is not live.</small><button class="primary-button" id="assistantSend" type="submit">Ask assistant</button></div>
+              </form>
+            </section>
+            <aside class="content-card assistant-side">
+              <div class="section-title"><div><h2>Connect backend</h2><p>OpenAI credentials stay on your server.</p></div></div>
+              <p>Deploy the included Node.js backend separately, then paste its HTTPS endpoint here. For example: <code>https://your-server.example/api/assistant</code></p>
+              <form class="assistant-endpoint-form" id="assistantConfigForm">
+                <label class="assistant-setup-copy" for="assistantEndpoint">Backend endpoint</label>
+                <input id="assistantEndpoint" type="url" inputmode="url" placeholder="https://your-server.example/api/assistant" autocomplete="url" required>
+                <button class="control" type="submit">Save</button>
+              </form>
+              <p class="risk-disclaimer">The endpoint is saved only in this browser. Never paste an OpenAI API key here. Chat history is kept only for this page session.</p>
+            </aside>
+          </div>
+        </section>
       </div>
     </main>
     <nav class="mobile-nav" aria-label="Primary navigation">
@@ -437,6 +491,7 @@
       <button class="mobile-nav-item" data-nav="watchlist"><span>☆</span>Watchlist</button>
       <button class="mobile-nav-item" data-nav="alerts"><span>♧</span>Alerts</button>
       <button class="mobile-nav-item" data-nav="ideas"><span>✦</span>Ideas</button>
+      <button class="mobile-nav-item" data-nav="assistant"><span>✧</span>AI</button>
       <button class="mobile-nav-item" data-nav="riskLab"><span>!</span>Risk Lab</button>
     </nav>
   </div>
@@ -539,7 +594,10 @@
     const activity=Array.isArray(savedActivity)?savedActivity.filter(item=>item&&typeof item.name==="string"&&typeof item.action==="string").slice(0,30).map(item=>({...item,time:new Date(item.time)})):[];
     let currentView="home";
     let currentSort="market";
+    const assistantMessages=[];
+    const savedAssistantEndpoint=readStored("assistant-endpoint","");
     const viewAnimationTimers=new WeakMap();
+    if(typeof savedAssistantEndpoint==="string")document.getElementById("assistantEndpoint").value=savedAssistantEndpoint;
     function recordActivity(action,s) {
       activity.unshift({action,ticker:s.ticker,name:s.name,time:new Date()});
       activity.splice(30);
@@ -650,6 +708,7 @@
         view==="alerts"?"alertsView":
         view==="activity"?"activityView":
         view==="riskLab"?"riskLabView":
+        view==="assistant"?"assistantView":
         view==="ideas"?"ideas":"cards"
       );
       clearTimeout(viewAnimationTimers.get(target));
@@ -663,19 +722,20 @@
     }
     function showView(view,animate=true) {
       currentView=view;
-      const homeMode=view==="home", activityMode=view==="activity", ideasMode=view==="ideas", portfolioMode=view==="portfolio", alertsMode=view==="alerts", riskLabMode=view==="riskLab";
+      const homeMode=view==="home", activityMode=view==="activity", ideasMode=view==="ideas", portfolioMode=view==="portfolio", alertsMode=view==="alerts", riskLabMode=view==="riskLab", assistantMode=view==="assistant";
       document.getElementById("homeView").hidden=!homeMode;
-      document.getElementById("marketsView").hidden=homeMode||activityMode||portfolioMode||alertsMode||riskLabMode;
+      document.getElementById("marketsView").hidden=homeMode||activityMode||portfolioMode||alertsMode||riskLabMode||assistantMode;
       document.getElementById("portfolioView").hidden=!portfolioMode;
       document.getElementById("alertsView").hidden=!alertsMode;
       document.getElementById("activityView").hidden=!activityMode;
       document.getElementById("riskLabView").hidden=!riskLabMode;
-      cards.style.display=activityMode||ideasMode||portfolioMode||alertsMode||riskLabMode?"none":"grid";
-      cards.classList.toggle("active",!activityMode&&!ideasMode&&!portfolioMode&&!alertsMode&&!riskLabMode);
+      document.getElementById("assistantView").hidden=!assistantMode;
+      cards.style.display=activityMode||ideasMode||portfolioMode||alertsMode||riskLabMode||assistantMode?"none":"grid";
+      cards.classList.toggle("active",!activityMode&&!ideasMode&&!portfolioMode&&!alertsMode&&!riskLabMode&&!assistantMode);
       document.getElementById("ideas").classList.toggle("active",ideasMode);
       document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.tab===(view==="markets"||view==="companies"?"watchlist":view)));
       document.querySelectorAll("[data-nav]").forEach(item=>item.classList.toggle("active",item.dataset.nav===view||(item.classList.contains("mobile-nav-item")&&item.dataset.nav==="watchlist"&&(view==="markets"||view==="companies"))));
-      if(!homeMode&&!activityMode&&!ideasMode&&!portfolioMode&&!alertsMode)render(currentList());
+      if(!homeMode&&!activityMode&&!ideasMode&&!portfolioMode&&!alertsMode&&!assistantMode)render(currentList());
       if(portfolioMode)renderPortfolio();
       if(alertsMode){renderAlerts();renderAlertCompanyOptions();}
       renderNavBadges();
@@ -787,6 +847,32 @@
         .slice(0,4)
         .map(s=>`<button class="mover-row" data-index="${stocks.indexOf(s)}"><span class="mover-logo" style="--brand:${s.brand};--brand-text:${s.text}">${s.ticker==="BRK.B"?"BRK":s.ticker==="GOOGL"?"G":s.ticker==="META"?"∞":s.ticker==="JPM"?"J":s.ticker[0]}</span><span class="mover-name"><strong>${s.name}</strong><small>${s.ticker}</small></span><span class="mover-change ${s.change>=0?"up":"down"}">${s.change>=0?"+":""}${s.change.toFixed(2)}%</span></button>`).join("");
     }
+    function renderAssistantOptions() {
+      const select=document.getElementById("assistantCompany");
+      select.innerHTML='<option value="">No company selected</option>'+stocks.map(stock=>`<option value="${stock.ticker}">${stock.name} (${stock.ticker})</option>`).join("");
+    }
+    function addAssistantMessage(role,label,text) {
+      const message=document.createElement("article");
+      message.className=`assistant-message ${role}`;
+      const heading=document.createElement("strong");
+      heading.textContent=label;
+      const body=document.createElement("p");
+      body.textContent=text;
+      message.append(heading,body);
+      const log=document.getElementById("assistantLog");
+      log.append(message);
+      log.scrollTop=log.scrollHeight;
+    }
+    function getValidAssistantEndpoint(value) {
+      try {
+        const url=new URL(value.trim());
+        const localHost=["localhost","127.0.0.1","[::1]"].includes(url.hostname);
+        if((url.protocol!=="https:"&&!(url.protocol==="http:"&&localHost))||url.username||url.password||url.search||url.hash||url.pathname.replace(/\/$/,"")!=="/api/assistant")return null;
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
     render();
     renderPortfolio();
     renderAlerts();
@@ -854,6 +940,60 @@
       renderNavBadges();
     });
     document.getElementById("clearActivity").onclick=()=>{activity.length=0;writeStored("activity",activity);renderActivity();};
+    renderAssistantOptions();
+    document.getElementById("assistantConfigForm").addEventListener("submit",event=>{
+      event.preventDefault();
+      const endpoint=getValidAssistantEndpoint(document.getElementById("assistantEndpoint").value);
+      if(!endpoint) {
+        showToast("Enter an HTTPS backend URL ending in /api/assistant.");
+        return;
+      }
+      document.getElementById("assistantEndpoint").value=endpoint;
+      writeStored("assistant-endpoint",endpoint);
+      showToast("Assistant backend saved in this browser.");
+    });
+    document.getElementById("assistantForm").addEventListener("submit",async event=>{
+      event.preventDefault();
+      const question=document.getElementById("assistantQuestion").value.trim();
+      if(!question)return;
+      const endpoint=getValidAssistantEndpoint(document.getElementById("assistantEndpoint").value);
+      if(!endpoint) {
+        addAssistantMessage("notice","Setup needed","Save a valid HTTPS backend endpoint before sending a question. Your prompt has not been sent.");
+        return;
+      }
+      const button=document.getElementById("assistantSend");
+      const log=document.getElementById("assistantLog");
+      const ticker=document.getElementById("assistantCompany").value;
+      const requestMessages=[...assistantMessages.slice(-7),{role:"user",content:question}];
+      addAssistantMessage("user","You",question);
+      button.disabled=true;
+      button.textContent="Thinking…";
+      log.setAttribute("aria-busy","true");
+      try {
+        const response=await fetch(endpoint,{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          credentials:"omit",
+          cache:"no-store",
+          body:JSON.stringify({messages:requestMessages,ticker}),
+          signal:AbortSignal.timeout(35000)
+        });
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok||typeof result.reply!=="string")throw new Error(typeof result.error==="string"?result.error:"The assistant service returned an unexpected response.");
+        assistantMessages.push(...requestMessages.slice(-1),{role:"assistant",content:result.reply});
+        if(assistantMessages.length>8)assistantMessages.splice(0,assistantMessages.length-8);
+        addAssistantMessage("assistant","BlueChip Assistant",result.reply);
+        document.getElementById("assistantQuestion").value="";
+      } catch(error) {
+        console.error("AI assistant request failed.",error);
+        const message=error.name==="TimeoutError"?"The request timed out. Please try again.":"Could not reach the assistant backend. Check the URL, server status, and allowed website origins.";
+        addAssistantMessage("notice","Assistant unavailable",message);
+      } finally {
+        button.disabled=false;
+        button.textContent="Ask assistant";
+        log.removeAttribute("aria-busy");
+      }
+    });
     document.getElementById("ideaCards").innerHTML=ideas.map((x,i)=>`
       <article class="idea-card"><div class="ticker">${x.ticker}</div><h3>${x.title}</h3><p>${x.reason}</p><span class="risk">${x.risk}</span></article>`).join("");
     renderActivity();
