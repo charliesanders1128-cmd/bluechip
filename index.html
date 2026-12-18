@@ -455,8 +455,8 @@
           </div>
         </section>
         <section id="assistantView" hidden>
-          <div class="heading"><div><h1>AI Assistant</h1><p class="subhead">Explore trading concepts and research questions with an OpenAI-powered assistant.</p></div></div>
-          <div class="risk-banner"><strong>Educational support only</strong><span>Not personalized investment advice. The assistant cannot place trades and has no live prices or news. Avoid sharing sensitive or identifying information. Your prompts are sent to the backend you configure and then to OpenAI.</span></div>
+          <div class="heading"><div><h1>AI Assistant</h1><p class="subhead">Explore trading concepts and research questions with a Claude-powered assistant.</p></div></div>
+          <div class="risk-banner"><strong>Educational support only</strong><span>Not personalized investment advice. The assistant cannot place trades and has no live prices or news. Avoid sharing sensitive or identifying information. Your prompts are sent to the backend you configure and then to Anthropic.</span></div>
           <div class="assistant-grid">
             <section class="content-card">
               <div class="section-title"><div><h2>Ask a question</h2><p>Use it to understand concepts, compare risks, or plan further research.</p></div></div>
@@ -472,14 +472,14 @@
               </form>
             </section>
             <aside class="content-card assistant-side">
-              <div class="section-title"><div><h2>Connect backend</h2><p>OpenAI credentials stay on your server.</p></div></div>
+              <div class="section-title"><div><h2>Connect backend</h2><p>Claude API credentials stay on your server.</p></div></div>
               <p>Deploy the included Node.js backend separately, then paste its HTTPS endpoint here. For example: <code>https://your-server.example/api/assistant</code></p>
               <form class="assistant-endpoint-form" id="assistantConfigForm">
                 <label class="assistant-setup-copy" for="assistantEndpoint">Backend endpoint</label>
                 <input id="assistantEndpoint" type="url" inputmode="url" placeholder="https://your-server.example/api/assistant" autocomplete="url" required>
                 <button class="control" type="submit">Save</button>
               </form>
-              <p class="risk-disclaimer">The endpoint is saved only in this browser. Never paste an OpenAI API key here. Chat history is kept only for this page session.</p>
+              <p class="risk-disclaimer">The endpoint is saved only in this browser. Never paste an Anthropic API key here. Chat history is kept only for this page session.</p>
             </aside>
           </div>
         </section>
